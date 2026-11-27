@@ -1,0 +1,7 @@
+Config/Secrets.xcconfig
+xcuserdata/
+*.xcuserstate
+build/
+DerivedData/
+.DS_Store
+.claude/settings.local.json

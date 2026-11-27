@@ -1,0 +1,50 @@
+name: Golfie
+options:
+  bundleIdPrefix: com.local.golfie
+  deploymentTarget:
+    iOS: "17.0"
+configFiles:
+  Debug: Config/Secrets.xcconfig
+  Release: Config/Secrets.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  Golfie:
+    type: application
+    platform: iOS
+    sources: [Golfie]
+    info:
+      path: Golfie/Info.plist
+      properties:
+        CFBundleDisplayName: Golfie
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiresFullScreen: true
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+        NSCameraUsageDescription: Golfie films your putting stroke from above the mat to measure face angle, path and impact.
+        NSPhotoLibraryUsageDescription: Golfie can analyse putting videos you pick from your library.
+        GOLF_COURSE_API_KEY: "$(GOLF_COURSE_API_KEY)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.golfie.app
+  GolfieTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [GolfieTests]
+    dependencies:
+      - target: Golfie
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Golfie:
+    build:
+      targets:
+        Golfie: all
+    test:
+      targets: [GolfieTests]
