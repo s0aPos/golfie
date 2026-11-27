@@ -38,12 +38,14 @@
 		7C1E182E809BAF3E94D3960F /* PuttingTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B48B2F55FDFD7BC10D002BA /* PuttingTheme.swift */; };
 		8073397E5B0E50C1DCAFE078 /* SimImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D036C8C0FAE94654F63651CB /* SimImportView.swift */; };
 		82EBF7A367C75FBCCC1B9F08 /* SimModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDC850E95DFBC9360156ADB /* SimModels.swift */; };
+		85A667675794FB7C3A3B17C4 /* RoundEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D117294D0FF8C1FB937196A /* RoundEditView.swift */; };
 		87C9BED8D4A57E95C5E1E4F9 /* DrillLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1971F3089D1B50411F33E323 /* DrillLibraryTests.swift */; };
 		89059E5CC072F25B3511A501 /* RoundEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 349641C8CAF130E9345A7B65 /* RoundEntryView.swift */; };
 		8F7EEB9C29FB3F9627F82B67 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E29044890EFC8738086602 /* HistoryView.swift */; };
 		91BA49B35FE132A346B3BCB4 /* CoursesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3252476585DAB3BE48332E27 /* CoursesView.swift */; };
 		925D9173E23FF86929B79E60 /* StrokeCapturer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1951EA1E25630522155F9611 /* StrokeCapturer.swift */; };
 		A086089BA21FAE569B756021 /* Drills.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1CACC21E40E9639E387F518 /* Drills.swift */; };
+		A2F8905F01851F2DA349114F /* RoundDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA914F21ABF3F5C4E355C9C7 /* RoundDraft.swift */; };
 		A3AF4D1FBD9E09B813E18647 /* SetupViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A5619AD1CE6E2F12FAACD3 /* SetupViews.swift */; };
 		A5A89F2DC41A014A75F63159 /* AccentPickerCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5C7F3E98E76E48D0879F684 /* AccentPickerCard.swift */; };
 		AC846FC7DA90EAF3E5EA04EF /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C4BC5FB1AECC347ED3B08D /* Geometry.swift */; };
@@ -68,6 +70,7 @@
 		F57D59B44AD317BCC832EF67 /* StrokeMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE405851D64460B6A6042DE /* StrokeMetrics.swift */; };
 		F78DAD7DD4D636BADE2E4ED7 /* DrillSuggestionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F9C62BC7DBF4AC103B3CC24 /* DrillSuggestionTests.swift */; };
 		F7C9D3677449BA0B9CE5D6D5 /* EngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECFF4A0D90F016C6ECCB513 /* EngineTests.swift */; };
+		FBF2EAC2D1B6D917CFD3B578 /* RoundEditTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21FC7E6341BAC28F011E49D6 /* RoundEditTests.swift */; };
 		FFAF9BF31142802C7E44EFF3 /* ExpectedStrokes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C141FF6AABA56755B098C909 /* ExpectedStrokes.swift */; };
 /* End PBXBuildFile section */
 
@@ -90,6 +93,8 @@
 		1951EA1E25630522155F9611 /* StrokeCapturer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeCapturer.swift; sourceTree = "<group>"; };
 		1971F3089D1B50411F33E323 /* DrillLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillLibraryTests.swift; sourceTree = "<group>"; };
 		1A23F4A47B7B262A0863DE8E /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
+		1D117294D0FF8C1FB937196A /* RoundEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundEditView.swift; sourceTree = "<group>"; };
+		21FC7E6341BAC28F011E49D6 /* RoundEditTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundEditTests.swift; sourceTree = "<group>"; };
 		2295AC95B4ABBE15C54507B4 /* CourseSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseSearchView.swift; sourceTree = "<group>"; };
 		28A5619AD1CE6E2F12FAACD3 /* SetupViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViews.swift; sourceTree = "<group>"; };
 		3088140A9FEEBD565C2A7555 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -128,6 +133,7 @@
 		AA8DC4A0D8E2BB296E2CA641 /* GolfieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GolfieApp.swift; sourceTree = "<group>"; };
 		B1BF5504C4F91905D06E9D45 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BA7EB8D7D201BCDA1C030563 /* CaptureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTests.swift; sourceTree = "<group>"; };
+		BA914F21ABF3F5C4E355C9C7 /* RoundDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundDraft.swift; sourceTree = "<group>"; };
 		BB2973FA3BC2E339B79C75A2 /* DrillViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillViews.swift; sourceTree = "<group>"; };
 		BBAEC1917CFFFC4146446A2E /* RoundStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundStats.swift; sourceTree = "<group>"; };
 		C0A3C2425434BE83198DDA8C /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
@@ -188,6 +194,7 @@
 				E2C992B339C246B661B5877E /* HomeView.swift */,
 				050714C47B67CCAFC7D4B7F7 /* InsightCard.swift */,
 				31674F1F12389CB1768E119C /* RootView.swift */,
+				1D117294D0FF8C1FB937196A /* RoundEditView.swift */,
 				349641C8CAF130E9345A7B65 /* RoundEntryView.swift */,
 				A554924286D986205D749E4A /* RoundsView.swift */,
 				3088140A9FEEBD565C2A7555 /* SettingsView.swift */,
@@ -298,6 +305,7 @@
 				1971F3089D1B50411F33E323 /* DrillLibraryTests.swift */,
 				4F9C62BC7DBF4AC103B3CC24 /* DrillSuggestionTests.swift */,
 				8ECFF4A0D90F016C6ECCB513 /* EngineTests.swift */,
+				21FC7E6341BAC28F011E49D6 /* RoundEditTests.swift */,
 				D7C199C7D24E74C508C33BC0 /* SimTests.swift */,
 				4EEFA15FA9D72F5FA9E07583 /* Putting */,
 			);
@@ -328,6 +336,7 @@
 				E74DB29B5DB9BA513F6A71CA /* DrillSuggestions.swift */,
 				C141FF6AABA56755B098C909 /* ExpectedStrokes.swift */,
 				E5E8E3FF199CFE6CF6C11CC8 /* Insights.swift */,
+				BA914F21ABF3F5C4E355C9C7 /* RoundDraft.swift */,
 				BBAEC1917CFFFC4146446A2E /* RoundStats.swift */,
 				D5665C8AE568FB624077DB9B /* StrokesGained.swift */,
 			);
@@ -458,6 +467,8 @@
 				B1B048526E5087E3E4F235BA /* ReadinessOverlay.swift in Sources */,
 				D63ADCD2652F02B42E648222 /* ResultView.swift in Sources */,
 				3DEB06A5137A140566B66168 /* RootView.swift in Sources */,
+				A2F8905F01851F2DA349114F /* RoundDraft.swift in Sources */,
+				85A667675794FB7C3A3B17C4 /* RoundEditView.swift in Sources */,
 				89059E5CC072F25B3511A501 /* RoundEntryView.swift in Sources */,
 				CB56FC8064689EF89204EF96 /* RoundStats.swift in Sources */,
 				050935382070BFC81DD862D8 /* RoundsView.swift in Sources */,
@@ -493,6 +504,7 @@
 				F7C9D3677449BA0B9CE5D6D5 /* EngineTests.swift in Sources */,
 				635530D79C7A258DF73770E0 /* PipelineTests.swift in Sources */,
 				47B03B9E2948B5186A84C800 /* ReadinessTests.swift in Sources */,
+				FBF2EAC2D1B6D917CFD3B578 /* RoundEditTests.swift in Sources */,
 				D22AC5D5AFD138DCE0741A27 /* SimTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

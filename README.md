@@ -26,6 +26,18 @@ A personal iPhone app for logging golf rounds shot by shot and tracking strokes 
 
 If you have no key, you can still add courses by hand. **Not yet verified against the live API:** the auth header (`Authorization: Key …`) and the response fields. They are written from the API's public docs as best understood. If the API returns errors, the app shows them.
 
+## Editing a round
+Open any finished round and tap the pencil. You can change:
+- the course name, date, notes and Finished status (switch it off to keep logging from Home)
+- each hole's par and yardage
+- every shot: club, result, distance left, penalty, miss direction, holed
+
+You can also insert or delete shots by pressing and holding a shot.
+
+A shot's starting position is never typed in. It always comes from the previous shot's finish, or the tee yardage for the first shot, so later shots update automatically.
+
+Marking a shot holed removes the shots after it. Holes that aren't finished, or have a missing distance, are flagged. Score and strokes gained update live, with the before value shown alongside. Nothing is saved until you tap Save, and Cancel asks before throwing changes away. The code is in `Golfie/Engine/RoundDraft.swift` and `Golfie/Features/RoundEditView.swift`.
+
 ## Backup and restore
 In Settings → Backup:
 - **Back up to Files** writes `Golfie-Backup-YYYY-MM-DD.json`. Save it to iCloud Drive so it survives losing the phone.

@@ -86,6 +86,7 @@ struct RoundDetailView: View {
     @AppStorage(BaselineSettings.modeKey) private var mode = "tour"
     @AppStorage(BaselineSettings.handicapKey) private var handicap = 15.0
     @State private var selectedHole: HoleResult?
+    @State private var showEdit = false
 
     var body: some View {
         let hcp = mode == "handicap" ? handicap : 0
@@ -149,6 +150,13 @@ struct RoundDetailView: View {
         .neuScreen()
         .navigationTitle(round.courseName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showEdit = true } label: { Label("Edit", systemImage: "pencil") }
+                    .accessibilityLabel("Edit round")
+            }
+        }
+        .sheet(isPresented: $showEdit) { RoundEditView(round: round) }
         .sheet(item: $selectedHole) { h in
             HoleDetailSheet(hole: h, shots: sg.shots.filter { $0.shot.hole == h.hole })
                 .presentationDetents([.medium, .large])
