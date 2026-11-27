@@ -1,8 +1,10 @@
 import SwiftUI
+import SwiftData
 
 /// A strokes-gained insight with the library drills that target it. Must sit inside a NavigationStack.
 struct InsightCard: View {
     let insight: Insight
+    @Query(sort: \DrillLog.date, order: .reverse) private var logs: [DrillLog]
 
     private var drills: [GolfDrill] { insight.drillIDs.compactMap(GolfDrillCatalog.drill(id:)) }
 
@@ -45,8 +47,13 @@ struct InsightCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(d.name).font(.rounded(14, .bold)).foregroundStyle(Neu.text)
-                Text("\(d.group.rawValue) · \(d.minutes) min · \(d.place.rawValue)")
-                    .font(.rounded(11)).foregroundStyle(Neu.textSecondary)
+                if let last = logs.first(where: { $0.drillID == d.id }) {
+                    Text("Practised \(last.date.formatted(.relative(presentation: .named))) · \(DrillProgressSummary.resultText(last, d.scoring))")
+                        .font(.rounded(11, .semibold)).foregroundStyle(Neu.positive)
+                } else {
+                    Text("\(d.group.rawValue) · \(d.minutes) min · Not practised yet")
+                        .font(.rounded(11)).foregroundStyle(Neu.textSecondary)
+                }
             }
             Spacer()
             Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Neu.textSecondary)

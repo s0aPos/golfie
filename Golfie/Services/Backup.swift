@@ -10,7 +10,11 @@ struct GolfieBackup: Codable {
 
     struct CourseDTO: Codable {
         var name: String; var createdAt: Date; var pars: [Int]; var yards: [Int]; var strokeIndexes: [Int]
-        var teeName: String?; var apiID: Int?; var latitude: Double?; var longitude: Double?
+        var teeName: String?; var apiID: Int?; var apiCourseID: String?; var latitude: Double?; var longitude: Double?
+        // Added for full API data; absent in older backups.
+        var clubName: String?; var courseName: String?; var address: String?; var city: String?
+        var state: String?; var country: String?; var teeGender: String?
+        var tees: [SavedTee]?; var apiRawJSON: Data?
     }
     struct ShotDTO: Codable {
         var hole: Int; var order: Int; var par: Int; var club: String
@@ -20,6 +24,7 @@ struct GolfieBackup: Codable {
     struct RoundDTO: Codable {
         var date: Date; var courseName: String; var pars: [Int]; var yards: [Int]; var finished: Bool; var notes: String
         var shots: [ShotDTO]
+        var teeName: String?
     }
     struct ClubDTO: Codable { var name: String; var sortOrder: Int; var enabled: Bool }
     struct SimShotDTO: Codable {
@@ -28,6 +33,10 @@ struct GolfieBackup: Codable {
     }
     struct SimSessionDTO: Codable {
         var date: Date; var source: String; var fileName: String; var importedAt: Date; var shots: [SimShotDTO]
+    }
+    struct DrillLogDTO: Codable {
+        var drillID: String; var date: Date; var made: Int?; var attempts: Int?; var score: Double?
+        var minutes: Int?; var notes: String
     }
     /// App preferences kept in UserDefaults.
     struct Prefs: Codable {
@@ -45,12 +54,15 @@ struct GolfieBackup: Codable {
     var puttingSettings: AppSettings?
     var puttingDrillCompletions: [String: Int]
     var prefs: Prefs
+    /// Drill practice sessions (absent in older backups).
+    var drillLogs: [DrillLogDTO]?
 
     var summary: String {
         let parts = ["\(rounds.count) round\(rounds.count == 1 ? "" : "s")",
                      "\(courses.count) course\(courses.count == 1 ? "" : "s")",
                      "\(simSessions.count) sim session\(simSessions.count == 1 ? "" : "s")",
-                     "\(puttingStrokes.count) putting stroke\(puttingStrokes.count == 1 ? "" : "s")"]
+                     "\(puttingStrokes.count) putting stroke\(puttingStrokes.count == 1 ? "" : "s")",
+                     "\(drillLogs?.count ?? 0) drill session\((drillLogs?.count ?? 0) == 1 ? "" : "s")"]
         return parts.joined(separator: ", ")
     }
 }
@@ -76,6 +88,7 @@ enum BackupService {
         let rounds = try ctx.fetch(FetchDescriptor<Round>(sortBy: [SortDescriptor(\.date)]))
         let clubs = try ctx.fetch(FetchDescriptor<Club>(sortBy: [SortDescriptor(\.sortOrder)]))
         let sims = try ctx.fetch(FetchDescriptor<SimSession>(sortBy: [SortDescriptor(\.date)]))
+        let drillLogs = try ctx.fetch(FetchDescriptor<DrillLog>(sortBy: [SortDescriptor(\.date)]))
 
         let strokes = (try? Data(contentsOf: strokesFile)).flatMap { try? JSONDecoder().decode([StrokeRecord].self, from: $0) } ?? []
         let puttSettings = defaults.data(forKey: PuttingStorage.settingsKey).flatMap { try? JSONDecoder().decode(AppSettings.self, from: $0) }
@@ -84,13 +97,16 @@ enum BackupService {
             version: GolfieBackup.currentVersion,
             exportedAt: .now,
             courses: courses.map { .init(name: $0.name, createdAt: $0.createdAt, pars: $0.pars, yards: $0.yards, strokeIndexes: $0.strokeIndexes,
-                                         teeName: $0.teeName, apiID: $0.apiID, latitude: $0.latitude, longitude: $0.longitude) },
+                                         teeName: $0.teeName, apiID: $0.apiID, apiCourseID: $0.apiCourseID, latitude: $0.latitude, longitude: $0.longitude,
+                                         clubName: $0.clubName, courseName: $0.courseName, address: $0.address, city: $0.city,
+                                         state: $0.state, country: $0.country, teeGender: $0.teeGender,
+                                         tees: $0.tees.isEmpty ? nil : $0.tees, apiRawJSON: $0.apiRawJSON) },
             rounds: rounds.map { r in
                 .init(date: r.date, courseName: r.courseName, pars: r.pars, yards: r.yards, finished: r.finished, notes: r.notes,
                       shots: r.shots.sorted { ($0.hole, $0.order) < ($1.hole, $1.order) }.map {
                           .init(hole: $0.hole, order: $0.order, par: $0.par, club: $0.club, startLie: $0.startLieRaw, startDist: $0.startDist,
                                 endLie: $0.endLieRaw, endDist: $0.endDist, penalty: $0.penalty, miss: $0.missRaw, holed: $0.holed)
-                      })
+                      }, teeName: r.teeName)
             },
             clubs: clubs.map { .init(name: $0.name, sortOrder: $0.sortOrder, enabled: $0.enabled) },
             simSessions: sims.map { s in
@@ -107,7 +123,9 @@ enum BackupService {
                          savedDrills: defaults.string(forKey: SavedDrills.key),
                          hideMishits: defaults.object(forKey: "sim.hideMishits") as? Bool,
                          autoCapture: defaults.object(forKey: "puttlab.autoCapture") as? Bool,
-                         sensitivity: defaults.object(forKey: "puttlab.sensitivity") as? Int))
+                         sensitivity: defaults.object(forKey: "puttlab.sensitivity") as? Int),
+            drillLogs: drillLogs.map { .init(drillID: $0.drillID, date: $0.date, made: $0.made, attempts: $0.attempts,
+                                             score: $0.score, minutes: $0.minutes, notes: $0.notes) })
     }
 
     static func encode(_ b: GolfieBackup) throws -> Data {
@@ -149,19 +167,26 @@ enum BackupService {
         try deleteAll(SimShot.self, in: ctx)
         try deleteAll(Course.self, in: ctx)
         try deleteAll(Club.self, in: ctx)
+        try deleteAll(DrillLog.self, in: ctx)
         try ctx.save()
 
         for c in b.courses {
-            let course = Course(name: c.name, pars: c.pars, yards: c.yards, strokeIndexes: c.strokeIndexes, teeName: c.teeName, apiID: c.apiID)
+            let course = Course(name: c.name, pars: c.pars, yards: c.yards, strokeIndexes: c.strokeIndexes, teeName: c.teeName, apiCourseID: c.apiCourseID)
             course.createdAt = c.createdAt
             course.latitude = c.latitude
             course.longitude = c.longitude
+            course.clubName = c.clubName; course.courseName = c.courseName
+            course.address = c.address; course.city = c.city; course.state = c.state; course.country = c.country
+            course.teeGender = c.teeGender
+            course.tees = c.tees ?? []
+            course.apiRawJSON = c.apiRawJSON
             ctx.insert(course)
         }
         for r in b.rounds {
             let round = Round(courseName: r.courseName, pars: r.pars, yards: r.yards, date: r.date)
             round.finished = r.finished
             round.notes = r.notes
+            round.teeName = r.teeName
             ctx.insert(round)
             for s in r.shots {
                 let shot = Shot(hole: s.hole, order: s.order, par: s.par, club: s.club,
@@ -183,6 +208,10 @@ enum BackupService {
                 ctx.insert(shot)
                 shot.session = session
             }
+        }
+        for l in b.drillLogs ?? [] {
+            ctx.insert(DrillLog(drillID: l.drillID, date: l.date, made: l.made, attempts: l.attempts,
+                                score: l.score, minutes: l.minutes, notes: l.notes))
         }
         try ctx.save()
         if b.clubs.isEmpty { Seed.ensureBag(ctx) }

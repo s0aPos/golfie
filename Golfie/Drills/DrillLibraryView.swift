@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 /// Saved (starred) drills, stored as a comma-separated list of ids.
 enum SavedDrills {
@@ -17,6 +18,14 @@ struct DrillLibraryView: View {
     @State private var search = ""
     @State private var savedOnly = false
     @AppStorage(SavedDrills.key) private var savedRaw = ""
+    @Query(sort: \DrillLog.date, order: .reverse) private var logs: [DrillLog]
+
+    /// Most recent session per drill.
+    private var lastLogs: [String: DrillLog] {
+        var out: [String: DrillLog] = [:]
+        for l in logs where out[l.drillID] == nil { out[l.drillID] = l }
+        return out
+    }
 
     private var filtered: [GolfDrill] {
         let saved = SavedDrills.ids(savedRaw)
@@ -33,6 +42,8 @@ struct DrillLibraryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                if !logs.isEmpty { PracticeSummaryCard(logs: logs) }
+
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Neu.textSecondary)
                     TextField("Search drills or equipment", text: $search)
@@ -68,8 +79,11 @@ struct DrillLibraryView: View {
                 }
 
                 LazyVStack(spacing: 14) {
+                    let last = lastLogs
                     ForEach(filtered) { d in
-                        NavigationLink { GolfDrillDetailView(drill: d) } label: { DrillRow(drill: d, saved: SavedDrills.ids(savedRaw).contains(d.id)) }
+                        NavigationLink { GolfDrillDetailView(drill: d) } label: {
+                            DrillRow(drill: d, saved: SavedDrills.ids(savedRaw).contains(d.id), last: last[d.id])
+                        }
                             .buttonStyle(.plain)
                     }
                 }
@@ -111,6 +125,7 @@ private struct LibraryChipSurface: ViewModifier {
 struct DrillRow: View {
     let drill: GolfDrill
     var saved: Bool
+    var last: DrillLog? = nil
 
     var body: some View {
         HStack(spacing: 14) {
@@ -126,7 +141,13 @@ struct DrillRow: View {
                     Text(drill.name).font(.rounded(16, .bold)).lineLimit(1)
                     if saved { Image(systemName: "star.fill").font(.system(size: 11)).foregroundStyle(.yellow) }
                 }
-                Text(drill.summary).font(.rounded(12)).foregroundStyle(Neu.textSecondary).lineLimit(2)
+                if let last {
+                    Label("Last: \(DrillProgressSummary.resultText(last, drill.scoring)) · \(last.date.formatted(.relative(presentation: .named)))",
+                          systemImage: "checkmark.circle.fill")
+                        .font(.rounded(11, .semibold)).foregroundStyle(Neu.positive).lineLimit(1)
+                } else {
+                    Text(drill.summary).font(.rounded(12)).foregroundStyle(Neu.textSecondary).lineLimit(2)
+                }
                 HStack(spacing: 6) {
                     TagPill(text: drill.group.rawValue, accent: true)
                     TagPill(text: drill.focus.first?.rawValue ?? "")
@@ -169,6 +190,7 @@ struct LevelStars: View {
 struct GolfDrillDetailView: View {
     let drill: GolfDrill
     @AppStorage(SavedDrills.key) private var savedRaw = ""
+    @State private var logging = false
 
     private var isSaved: Bool { SavedDrills.ids(savedRaw).contains(drill.id) }
 
@@ -195,6 +217,8 @@ struct GolfDrillDetailView: View {
                     StatTile(title: "Time", value: "\(drill.minutes) min")
                     StatTile(title: "Where", value: drill.place.rawValue)
                 }
+
+                DrillHistoryCard(drill: drill)
 
                 NeuCard {
                     SectionTitle(text: "What you need")
@@ -248,7 +272,12 @@ struct GolfDrillDetailView: View {
         .neuScreen()
         .navigationTitle(drill.group.rawValue)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $logging) { LogDrillSheet(drill: drill) }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { logging = true } label: { Label("Log", systemImage: "plus") }
+                    .accessibilityLabel("Log a session")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { savedRaw = SavedDrills.toggle(drill.id, in: savedRaw) } label: {
                     Image(systemName: isSaved ? "star.fill" : "star").foregroundStyle(isSaved ? .yellow : Neu.text)

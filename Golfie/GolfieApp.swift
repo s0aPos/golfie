@@ -1,11 +1,17 @@
 import SwiftUI
 import SwiftData
 
+/// Every SwiftData model in the app. Add new models here (the app and tests both use this list).
+enum GolfieSchema {
+    static let models: [any PersistentModel.Type] = [Course.self, Round.self, Shot.self, Club.self,
+                                                     SimSession.self, SimShot.self, DrillLog.self]
+}
+
 @main
 struct GolfieApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     let container: ModelContainer = {
-        let schema = Schema([Course.self, Round.self, Shot.self, Club.self, SimSession.self, SimShot.self])
+        let schema = Schema(GolfieSchema.models)
         let inMemory = ProcessInfo.processInfo.arguments.contains("-uiTestInMemory")
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)
         do { return try ModelContainer(for: schema, configurations: [config]) }

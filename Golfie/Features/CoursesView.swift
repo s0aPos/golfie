@@ -6,6 +6,7 @@ struct StartRoundView: View {
     @Query(sort: \Course.name) private var courses: [Course]
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
+    @State private var choosingTees: Course?
 
     var body: some View {
         NavigationStack {
@@ -20,10 +21,7 @@ struct StartRoundView: View {
                     }
                     ForEach(courses) { c in
                         Button {
-                            let r = Round(courseName: c.name, pars: c.pars, yards: c.yards)
-                            ctx.insert(r)
-                            try? ctx.save()
-                            onStart(r)
+                            if c.tees.count > 1 { choosingTees = c } else { start(c, tee: nil) }
                         } label: { CourseRow(course: c, trailing: "flag.fill") }
                             .buttonStyle(.plain)
                     }
@@ -44,8 +42,35 @@ struct StartRoundView: View {
             .navigationTitle("Start Round")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Cancel") { dismiss() } } }
+            .sheet(item: $choosingTees) { c in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(c.name).font(.rounded(20, .heavy))
+                        SectionTitle(text: "Which tees today?")
+                        TeeOptionList(tees: c.tees, selected: c.activeTee) { t in
+                            choosingTees = nil
+                            start(c, tee: t)
+                        }
+                    }
+                    .padding(20)
+                }
+                .neuScreen()
+                .presentationDetents([.medium, .large])
+                .presentationBackground(Neu.base)
+            }
         }
         .presentationBackground(Neu.base)
+    }
+
+    /// Starts a round from the given tee (or the course's current scorecard). Doesn't change the course's default tee.
+    private func start(_ c: Course, tee: SavedTee?) {
+        let pars = tee.map { $0.holes.map(\.par) } ?? c.pars
+        let yards = tee.map { $0.holes.map(\.yardage) } ?? c.yards
+        let r = Round(courseName: c.name, pars: pars, yards: yards)
+        r.teeName = tee?.name ?? c.teeName
+        ctx.insert(r)
+        try? ctx.save()
+        onStart(r)
     }
 }
 
@@ -59,6 +84,12 @@ struct CourseRow: View {
                 Text(course.name).font(.rounded(16, .bold)).lineLimit(1)
                 Text("\(course.holeCount) holes · Par \(course.totalPar) · \(course.totalYards) yd\(course.teeName.map { " · \($0)" } ?? "")")
                     .font(.rounded(12)).foregroundStyle(Neu.textSecondary)
+                let extra = [course.locationText.isEmpty ? nil : course.locationText,
+                             course.activeTee.flatMap { t in t.courseRating.map { r in String(format: "%.1f / %@", r, t.slopeRating.map(String.init) ?? "–") } },
+                             course.tees.count > 1 ? "\(course.tees.count) tees saved" : nil].compactMap { $0 }
+                if !extra.isEmpty {
+                    Text(extra.joined(separator: " · ")).font(.rounded(11)).foregroundStyle(Neu.textSecondary).lineLimit(1)
+                }
             }
             Spacer()
             Image(systemName: trailing).foregroundStyle(Neu.textSecondary)
@@ -108,6 +139,7 @@ struct CourseFormView: View {
     @State private var name = ""
     @State private var pars: [Int] = CourseTemplates.par72
     @State private var yards: [Int] = CourseTemplates.yards(for: CourseTemplates.par72)
+    @State private var chosenTee: SavedTee?
 
     var body: some View {
         ScrollView {
@@ -115,6 +147,18 @@ struct CourseFormView: View {
                 TextField("Course name", text: $name)
                     .font(.rounded(17, .semibold))
                     .padding(14).neuInset(radius: 14)
+
+                if let course, !course.tees.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        SectionTitle(text: "Your usual tees")
+                        NeuNote("Saved on your phone from GolfCourseAPI, so switching uses no requests. This fills in the holes below.")
+                        TeeOptionList(tees: course.tees, selected: chosenTee ?? course.activeTee) { t in
+                            chosenTee = t
+                            pars = t.holes.map(\.par)
+                            yards = t.holes.map(\.yardage)
+                        }
+                    }
+                }
 
                 VStack(alignment: .leading, spacing: 10) {
                     SectionTitle(text: "Quick templates")
@@ -179,6 +223,7 @@ struct CourseFormView: View {
     private func save() {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         if let course {
+            if let t = chosenTee { course.useTee(t) }      // tee name, stroke indexes, gender
             course.name = trimmed; course.pars = pars; course.yards = yards
         } else {
             ctx.insert(Course(name: trimmed, pars: pars, yards: yards))

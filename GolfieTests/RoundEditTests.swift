@@ -8,7 +8,7 @@ final class RoundEditTests: XCTestCase {
     private var ctx: ModelContext { container.mainContext }
 
     override func setUp() async throws {
-        let schema = Schema([Course.self, Round.self, Shot.self, Club.self, SimSession.self, SimShot.self])
+        let schema = Schema(GolfieSchema.models)
         container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)])
     }
 

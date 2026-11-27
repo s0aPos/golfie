@@ -32,24 +32,104 @@ final class Course {
     var yards: [Int]
     var strokeIndexes: [Int]
     var teeName: String?
+    /// Legacy numeric id (never populated). Kept so existing stores migrate without a type change.
     var apiID: Int?
+    /// GolfCourseAPI course id, e.g. "7k2m9qb4".
+    var apiCourseID: String?
     var latitude: Double?
     var longitude: Double?
+    // Full GolfCourseAPI data (all optional, so older stores migrate automatically).
+    var clubName: String?
+    var courseName: String?
+    var address: String?
+    var city: String?
+    var state: String?
+    var country: String?
+    /// "male" or "female": which group the current tee came from (tee names can repeat across groups).
+    var teeGender: String?
+    /// Every tee box, encoded as JSON (`[SavedTee]`).
+    var teesData: Data?
+    /// The exact course-details response from the API, so no field is ever lost.
+    var apiRawJSON: Data?
 
     init(name: String, pars: [Int], yards: [Int], strokeIndexes: [Int] = [],
-         teeName: String? = nil, apiID: Int? = nil) {
+         teeName: String? = nil, apiCourseID: String? = nil) {
         self.name = name
         self.createdAt = .now
         self.pars = pars
         self.yards = yards
         self.strokeIndexes = strokeIndexes
         self.teeName = teeName
-        self.apiID = apiID
+        self.apiCourseID = apiCourseID
     }
 
     var holeCount: Int { pars.count }
     var totalPar: Int { pars.reduce(0, +) }
     var totalYards: Int { yards.reduce(0, +) }
+
+    /// All saved tee boxes (empty for courses entered by hand).
+    var tees: [SavedTee] {
+        get { teesData.flatMap { try? JSONDecoder().decode([SavedTee].self, from: $0) } ?? [] }
+        set { teesData = newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue) }
+    }
+
+    /// The saved tee that matches the course's current scorecard, if any.
+    var activeTee: SavedTee? {
+        tees.first { $0.name == teeName && (teeGender == nil || $0.gender == teeGender) }
+    }
+
+    /// Makes a saved tee the course's scorecard. No network needed.
+    func useTee(_ t: SavedTee) {
+        pars = t.holes.map(\.par)
+        yards = t.holes.map(\.yardage)
+        strokeIndexes = t.holes.map(\.handicap)
+        teeName = t.name
+        teeGender = t.gender
+    }
+
+    var locationText: String {
+        let parts = [city, state, country].compactMap { $0 }.filter { !$0.isEmpty }
+        return parts.isEmpty ? (address ?? "") : parts.joined(separator: ", ")
+    }
+}
+
+/// One tee box with its full scorecard. Stored on `Course` as JSON.
+struct SavedTee: Codable, Hashable, Identifiable {
+    var id: String { "\(gender)-\(name)" }
+    var name: String
+    var gender: String                 // "male" | "female"
+    var courseRating: Double?
+    var slopeRating: Int?
+    var bogeyRating: Double?
+    var totalYards: Int?
+    var totalMeters: Int?
+    var numberOfHoles: Int?
+    var parTotal: Int?
+    var frontCourseRating: Double?
+    var frontSlopeRating: Int?
+    var frontBogeyRating: Double?
+    var backCourseRating: Double?
+    var backSlopeRating: Int?
+    var backBogeyRating: Double?
+    var holes: [SavedHole]
+
+    struct SavedHole: Codable, Hashable {
+        var par: Int
+        var yardage: Int
+        var meters: Int?
+        var handicap: Int
+    }
+
+    var genderLabel: String { gender == "female" ? "Women's" : "Men's" }
+    var yardsTotal: Int { totalYards ?? holes.reduce(0) { $0 + $1.yardage } }
+    var par: Int { parTotal ?? holes.reduce(0) { $0 + $1.par } }
+    /// "Par 72 · 6,348 yd · 70.1 / 128"
+    var summary: String {
+        var parts = ["Par \(par)", "\(yardsTotal.formatted()) yd"]
+        if let r = courseRating, let s = slopeRating { parts.append(String(format: "%.1f / %d", r, s)) }
+        else if let r = courseRating { parts.append(String(format: "%.1f", r)) }
+        return parts.joined(separator: " · ")
+    }
 }
 
 @Model
@@ -60,6 +140,8 @@ final class Round {
     var yards: [Int]
     var finished: Bool
     var notes: String
+    /// Tee played, e.g. "Blue" (optional; older rounds have none).
+    var teeName: String?
     @Relationship(deleteRule: .cascade, inverse: \Shot.round)
     var shots: [Shot] = []
 

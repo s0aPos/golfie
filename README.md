@@ -106,6 +106,21 @@ Each drill is tagged with what it trains (path, strike, face, tempo, sequencing,
 
 Each drill page has a top-down setup diagram, its level, time and location, the equipment you need, why it works, numbered steps, a goal and tips. The diagrams are stored as data in `Golfie/Drills/GolfDrillCatalog.swift` and drawn by `DrillDiagramView`. The target is at the top and a right-handed golfer stands to the left of the ball. These putting drills need no camera; the camera-scored putting drills live in the Putting Lab.
 
+## Tracking drills
+On any drill's page, tap **+** in the top bar (or **Log a session** further down) to record a session: the result, minutes, date and notes.
+
+Each drill is scored the way it's played (`DrillScoring` in `Golfie/Drills/DrillTracking.swift`):
+- **Made / attempts** for most drills, e.g. 8 of 10, or 9 of 14 for Fairway Finder. You pick the number with one tap.
+- **A score** for Par 18 (strokes, lower is better), the 3-foot circle and putting gate (longest run in a row), Lag Ladder (balls fitted) and Wedge Ladder (shots before a reset).
+- **Done** for routine drills with nothing to count: Wedge Clock, Alignment Station, Stick Across Chest, Three-Club Chip, Look at the Hole.
+
+What you'll see:
+- **On each drill page:** your last result, your best (with a trophy), a trend chart, and your recent sessions. Tap a session to edit or delete it.
+- **In the library:** this week's sessions and minutes, your practice-day streak, and each drill's last result.
+- **On Home and Stats:** drill suggestions show when you last practised each drill.
+
+Drill sessions are included in backups.
+
 ## Drill suggestions
 The biggest-leak and worst-approach-range insights on Home and Stats each suggest up to 3 library drills, with a reason. The rules live in `Golfie/Engine/DrillSuggestions.swift`:
 

@@ -11,7 +11,7 @@ final class BackupTests: XCTestCase {
     private var savedAccent = ""
 
     override func setUp() async throws {
-        let schema = Schema([Course.self, Round.self, Shot.self, Club.self, SimSession.self, SimShot.self])
+        let schema = Schema(GolfieSchema.models)
         container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)])
         defaults = UserDefaults(suiteName: "golfie.backup.tests.\(UUID().uuidString)")!
         strokesFile = FileManager.default.temporaryDirectory.appendingPathComponent("strokes-\(UUID().uuidString).json")
@@ -24,7 +24,7 @@ final class BackupTests: XCTestCase {
     }
 
     private func seed() throws {
-        ctx.insert(Course(name: "Pines", pars: [4, 3], yards: [380, 160], strokeIndexes: [1, 2], teeName: "Blue", apiID: 7))
+        ctx.insert(Course(name: "Pines", pars: [4, 3], yards: [380, 160], strokeIndexes: [1, 2], teeName: "Blue", apiCourseID: "7k2m9qb4"))
         let r = Round(courseName: "Pines", pars: [4, 3], yards: [380, 160], date: Date(timeIntervalSince1970: 1_700_000_000))
         r.finished = true
         ctx.insert(r)
@@ -65,7 +65,7 @@ final class BackupTests: XCTestCase {
         let courses = try ctx.fetch(FetchDescriptor<Course>())
         XCTAssertEqual(courses.map(\.name), ["Pines"])
         XCTAssertEqual(courses.first?.strokeIndexes, [1, 2])
-        XCTAssertEqual(courses.first?.apiID, 7)
+        XCTAssertEqual(courses.first?.apiCourseID, "7k2m9qb4")
 
         let rounds = try ctx.fetch(FetchDescriptor<Round>())
         XCTAssertEqual(rounds.count, 1)
