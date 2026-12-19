@@ -5,9 +5,21 @@ import Charts
 // MARK: - Log a session
 
 /// Records one practice session. Pass `existing` to edit a past session.
+/// A result measured elsewhere (the camera) to start the sheet with.
+struct DrillResultPrefill: Equatable {
+    var made: Int?
+    var attempts: Int?
+    var score: Double?
+    var notes: String = ""
+    var fromCamera = true
+}
+
 struct LogDrillSheet: View {
     let drill: GolfDrill
     var existing: DrillLog?
+    var level: DrillLevel = .standard
+    var prefill: DrillResultPrefill? = nil
+    var onSaved: ((DrillLog) -> Void)? = nil
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
 
@@ -19,7 +31,7 @@ struct LogDrillSheet: View {
     @State private var notes = ""
     @State private var confirmDelete = false
 
-    private var scoring: DrillScoring { drill.scoring }
+    private var scoring: DrillScoring { drill.scoring(for: existing?.level ?? level) }
     private var scoreValue: Double? { Double(scoreText.replacingOccurrences(of: ",", with: ".")) }
     private var canSave: Bool {
         if case .score = scoring { return scoreValue != nil }
@@ -32,7 +44,7 @@ struct LogDrillSheet: View {
                 VStack(spacing: 18) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(drill.name).font(.rounded(22, .heavy))
-                        Text("Goal: \(drill.goal)").font(.rounded(13)).foregroundStyle(Neu.textSecondary)
+                        Text("\((existing?.level ?? level).label) · Goal: \(drill.goal(for: existing?.level ?? level))").font(.rounded(13)).foregroundStyle(Neu.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,11 +155,17 @@ struct LogDrillSheet: View {
         } else {
             minutes = drill.minutes
             if case .rate(let n) = scoring { attempts = n }
+            if let p = prefill {
+                if let a = p.attempts { attempts = max(1, a) }
+                if let m = p.made { made = min(m, attempts) }
+                if let s = p.score { scoreText = s.formatted(.number.precision(.fractionLength(0...1))) }
+                notes = p.notes
+            }
         }
     }
 
     private func save() {
-        let log = existing ?? DrillLog(drillID: drill.id)
+        let log = existing ?? DrillLog(drillID: drill.id, level: level, source: prefill?.fromCamera == true ? "camera" : nil)
         log.date = date
         log.minutes = minutes
         log.notes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -158,6 +176,7 @@ struct LogDrillSheet: View {
         }
         if existing == nil { ctx.insert(log) }
         try? ctx.save()
+        onSaved?(log)
         dismiss()
     }
 }
@@ -173,12 +192,14 @@ private struct NumberSurface: ViewModifier {
 
 struct DrillHistoryCard: View {
     let drill: GolfDrill
+    var level: DrillLevel = .standard
     @Query private var logs: [DrillLog]
     @State private var logging = false
     @State private var editing: DrillLog?
 
-    init(drill: GolfDrill) {
+    init(drill: GolfDrill, level: DrillLevel = .standard) {
         self.drill = drill
+        self.level = level
         let id = drill.id
         _logs = Query(filter: #Predicate<DrillLog> { $0.drillID == id }, sort: \DrillLog.date, order: .reverse)
     }
@@ -205,9 +226,9 @@ struct DrillHistoryCard: View {
                 NeuNote("Log each time you do this drill to track your best and see the trend.")
             } else {
                 HStack(spacing: 10) {
-                    StatTile(title: "Last", value: summary.last.map { DrillProgressSummary.resultText($0, drill.scoring) } ?? "—")
+                    StatTile(title: "Last", value: summary.last.map { DrillProgressSummary.resultText($0, drill.scoring(for: $0.level)) } ?? "—")
                     if summary.best != nil {
-                        StatTile(title: "Best", value: summary.best.map { DrillProgressSummary.resultText($0, drill.scoring) } ?? "—",
+                        StatTile(title: "Best", value: summary.best.map { DrillProgressSummary.resultText($0, drill.scoring(for: $0.level)) } ?? "—",
                                  color: Neu.positive)
                     }
                 }
@@ -225,7 +246,7 @@ struct DrillHistoryCard: View {
                 }
             }
         }
-        .sheet(isPresented: $logging) { LogDrillSheet(drill: drill) }
+        .sheet(isPresented: $logging) { LogDrillSheet(drill: drill, level: level) }
         .sheet(item: $editing) { l in LogDrillSheet(drill: drill, existing: l) }
     }
 
@@ -264,14 +285,22 @@ struct DrillHistoryCard: View {
     private func row(_ l: DrillLog, isBest: Bool) -> some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(l.date.formatted(.dateTime.month(.abbreviated).day().hour().minute())).font(.rounded(13, .semibold))
+                HStack(spacing: 6) {
+                    Text(l.date.formatted(.dateTime.month(.abbreviated).day().hour().minute())).font(.rounded(13, .semibold))
+                    if l.levelRaw != nil && l.level != .standard {
+                        Text(l.level.label).font(.rounded(10, .bold)).foregroundStyle(Neu.accent)
+                    }
+                    if l.source == "camera" {
+                        Image(systemName: "camera.fill").font(.system(size: 9)).foregroundStyle(Neu.textSecondary)
+                    }
+                }
                 if !l.notes.isEmpty {
                     Text(l.notes).font(.rounded(11)).foregroundStyle(Neu.textSecondary).lineLimit(1)
                 }
             }
             Spacer()
             if isBest { Image(systemName: "trophy.fill").font(.system(size: 11)).foregroundStyle(.yellow) }
-            Text(DrillProgressSummary.resultText(l, drill.scoring)).font(.rounded(13, .bold).monospacedDigit())
+            Text(DrillProgressSummary.resultText(l, drill.scoring(for: l.level))).font(.rounded(13, .bold).monospacedDigit())
             Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(Neu.textSecondary)
         }
         .padding(10)

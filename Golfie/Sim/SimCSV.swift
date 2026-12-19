@@ -274,7 +274,7 @@ enum SimCSV {
 
     /// Bag order for display: Driver → woods → hybrids → irons → wedges → anything else.
     static func sortKey(_ club: String) -> Double {
-        if let i = Club.defaultBag.firstIndex(of: club) {
+        if let i = ClubNames.defaultBag.firstIndex(of: club) {
             if club.hasSuffix("Wood") || club.hasSuffix("Hybrid") || club.hasSuffix("Iron") { /* fall through to numeric */ } else {
                 return club == "Driver" ? 0 : 400 + Double(i)
             }
@@ -286,4 +286,10 @@ enum SimCSV {
         if club.hasSuffix("Wedge") { return 409.5 + n / 100 }   // between PW and GW
         return 900
     }
+}
+
+/// Standard bag names, used to sort sim clubs in bag order.
+enum ClubNames {
+    static let defaultBag = ["Driver", "3 Wood", "5 Wood", "4 Hybrid", "5 Iron", "6 Iron", "7 Iron",
+                             "8 Iron", "9 Iron", "PW", "GW", "SW", "LW", "Putter"]
 }

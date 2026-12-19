@@ -11,9 +11,17 @@ final class DrillLog {
     var score: Double?      // .score drills
     var minutes: Int?
     var notes: String
+    /// DrillLevel raw value; nil for sessions logged before levels existed (treated as standard).
+    var levelRaw: String?
+    /// "camera" when the result was measured by the camera.
+    var source: String?
+
+    var level: DrillLevel { levelRaw.flatMap(DrillLevel.init(rawValue:)) ?? .standard }
 
     init(drillID: String, date: Date = .now, made: Int? = nil, attempts: Int? = nil,
-         score: Double? = nil, minutes: Int? = nil, notes: String = "") {
+         score: Double? = nil, minutes: Int? = nil, notes: String = "", level: DrillLevel? = nil, source: String? = nil) {
+        self.levelRaw = level?.rawValue
+        self.source = source
         self.drillID = drillID
         self.date = date
         self.made = made
@@ -22,42 +30,6 @@ final class DrillLog {
         self.minutes = minutes
         self.notes = notes
     }
-}
-
-/// How a drill is measured.
-enum DrillScoring: Hashable {
-    /// "Made X of Y". `attempts` is the usual number per session.
-    case rate(attempts: Int)
-    /// A single number, e.g. a streak or a game score.
-    case score(unit: String, higherIsBetter: Bool)
-    /// Nothing to count; just record that you did it.
-    case done
-
-    static func of(_ drillID: String) -> DrillScoring {
-        switch drillID {
-        case "fairway-finder": .rate(attempts: 14)
-        case "nine-shot": .rate(attempts: 9)
-        case "clock-drill": .rate(attempts: 12)
-        case "putting-gate", "circle-drill": .score(unit: "in a row", higherIsBetter: true)
-        case "lag-ladder": .score(unit: "balls fitted", higherIsBetter: true)
-        case "wedge-ladder": .score(unit: "shots before a reset", higherIsBetter: true)
-        case "par-18": .score(unit: "strokes", higherIsBetter: false)
-        case "wedge-clock", "aim-station", "chest-turn", "three-club", "eyes-on-hole": .done
-        default: .rate(attempts: 10)
-        }
-    }
-
-    var prompt: String {
-        switch self {
-        case .rate: "How many did you make?"
-        case .score(let unit, _): "Score (\(unit))"
-        case .done: "Nothing to count for this drill. Just log that you did it."
-        }
-    }
-}
-
-extension GolfDrill {
-    var scoring: DrillScoring { DrillScoring.of(id) }
 }
 
 /// Results and trends for one drill, computed from its logs.

@@ -1,21 +1,22 @@
 import SwiftUI
 import SwiftData
 
-enum AppTab: Hashable { case home, rounds, practice, stats }
+enum AppTab: Hashable { case today, drills, camera, progress }
 
 struct RootView: View {
-    @State private var tab: AppTab = .home
+    @State private var tab: AppTab = .today
     @State private var showStart = false
-    @State private var activeRound: Round?
+    @State private var running: RunnablePlan?
+    @State private var pending: RunnablePlan?   // chosen in the start sheet; shown once the sheet has gone
 
     var body: some View {
         ZStack(alignment: .bottom) {
             Group {
                 switch tab {
-                case .home: HomeView(activeRound: $activeRound, showStart: $showStart, tab: $tab)
-                case .rounds: RoundsView(activeRound: $activeRound)
-                case .practice: PracticeView()
-                case .stats: StatsView()
+                case .today: TodayView(tab: $tab, startPlan: { running = $0 }, showStart: $showStart)
+                case .drills: DrillsTabView(startPlan: { running = $0 })
+                case .camera: CameraHomeView()
+                case .progress: ProgressTabView()
                 }
             }
             .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 70) }
@@ -24,14 +25,13 @@ struct RootView: View {
         }
         .neuScreen()
         .tint(Neu.accent)
-        .sheet(isPresented: $showStart) {
-            StartRoundView { round in
-                showStart = false
-                activeRound = round
-            }
+        .sheet(isPresented: $showStart, onDismiss: {
+            if let p = pending { pending = nil; running = p }
+        }) {
+            PracticeStartView { plan in pending = plan }
         }
-        .fullScreenCover(item: $activeRound) { round in
-            RoundEntryView(round: round)
+        .fullScreenCover(item: $running) { plan in
+            SessionRunnerView(run: plan)
         }
     }
 }
@@ -42,11 +42,11 @@ struct NeuTabBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            item(.home, "house.fill", "Home")
-            item(.rounds, "list.bullet.rectangle.fill", "Rounds")
+            item(.today, "sun.max.fill", "Today")
+            item(.drills, "list.star", "Drills")
             startButton
-            item(.practice, "scope", "Practice")
-            item(.stats, "chart.xyaxis.line", "Stats")
+            item(.camera, "camera.fill", "Camera")
+            item(.progress, "chart.xyaxis.line", "Progress")
         }
         .padding(.horizontal, 10)
         .padding(.top, 10)
@@ -69,11 +69,12 @@ struct NeuTabBar: View {
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: tab)
         .accessibilityLabel(title)
+        .accessibilityAddTraits(tab == t ? .isSelected : [])
     }
 
     private var startButton: some View {
         Button(action: onStart) {
-            Image(systemName: "flag.fill")
+            Image(systemName: "play.fill")
                 .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(Neu.base)
                 .frame(width: 62, height: 62)
@@ -88,83 +89,34 @@ struct NeuTabBar: View {
         .buttonStyle(.plain)
         .offset(y: -22)
         .frame(maxWidth: .infinity)
-        .accessibilityLabel("Start Round")
+        .accessibilityLabel("Start practice")
     }
 }
 
-struct PracticeView: View {
-    @State private var showPutting = false
+/// A card that links somewhere: icon, title, one line of detail, chevron.
+struct NavCard: View {
+    var icon: String
+    var title: String
+    var detail: String
+    var badge: String? = nil
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    Button { showPutting = true } label: { puttingCard }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Open Putting Lab")
-
-                    NavigationLink { DispersionView() } label: {
-                        NeuCard {
-                            HStack(spacing: 14) {
-                                Image(systemName: "scope").font(.title2).foregroundStyle(Neu.accent)
-                                    .frame(width: 48, height: 48).neuInset(radius: 14)
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("Sim Dispersion").font(.rounded(17, .bold))
-                                    Text("Import Foresight / Uneekor / SkyTrak CSV exports and see each club's shot pattern.")
-                                        .font(.rounded(13)).foregroundStyle(Neu.textSecondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(Neu.textSecondary)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-
-                    NavigationLink { DrillLibraryView() } label: {
-                        NeuCard {
-                            HStack(spacing: 14) {
-                                Image(systemName: "list.star").font(.title2).foregroundStyle(Neu.accent)
-                                    .frame(width: 48, height: 48).neuInset(radius: 14)
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("Drills Library").font(.rounded(17, .bold))
-                                    Text("\(GolfDrillCatalog.all.count) drills for driver, irons, wedges, chipping, bunkers and putting, each with a setup diagram.")
-                                        .font(.rounded(13)).foregroundStyle(Neu.textSecondary)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").foregroundStyle(Neu.textSecondary)
-                            }
-                        }
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(20)
-            }
-            .neuScreen()
-            .navigationTitle("Practice")
-            .fullScreenCover(isPresented: $showPutting) {
-                PuttingRootView { showPutting = false }
-            }
-        }
-    }
-
-    private var puttingCard: some View {
         NeuCard {
             HStack(spacing: 14) {
-                Image(systemName: "circle.dotted.and.circle").font(.title2).foregroundStyle(Neu.accent)
+                Image(systemName: icon).font(.title2).foregroundStyle(Neu.accent)
                     .frame(width: 48, height: 48).neuInset(radius: 14)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Putting Lab").font(.rounded(17, .bold))
-                    Text("Camera stroke analysis: face, path, strike, tempo. 28 drills with pass/fail targets.")
-                        .font(.rounded(13)).foregroundStyle(Neu.textSecondary)
+                    Text(title).font(.rounded(17, .bold))
+                    Text(detail).font(.rounded(13)).foregroundStyle(Neu.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let badge {
+                        Text(badge).font(.rounded(11, .semibold)).foregroundStyle(Neu.accent)
+                    }
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(Neu.textSecondary)
             }
-            HStack(spacing: 6) {
-                Image(systemName: "iphone.landscape")
-                Text("Opens in landscape")
-            }
-            .font(.rounded(11, .semibold)).foregroundStyle(Neu.accent)
         }
+        .accessibilityElement(children: .combine)
     }
 }

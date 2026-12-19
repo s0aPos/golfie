@@ -1,0 +1,832 @@
+[
+  {
+    "causes": [
+      {
+        "cause": "Out-to-in path",
+        "drills": [
+          {
+            "id": "headcover-outside",
+            "why": "Punishes an over-the-top downswing instantly."
+          },
+          {
+            "id": "stick-gate",
+            "why": "Shows your path and trains it back along the target line."
+          },
+          {
+            "id": "pump-drill",
+            "why": "Rehearses dropping the club onto plane in transition."
+          }
+        ],
+        "explanation": "The club cuts across the ball from outside the target line, putting slice spin on it."
+      },
+      {
+        "cause": "Open clubface at impact",
+        "drills": [
+          {
+            "id": "split-hands",
+            "why": "Exaggerates the forearm rotation that squares the face."
+          },
+          {
+            "id": "nine-to-three",
+            "why": "Lets you control the face in a short, repeatable swing."
+          },
+          {
+            "id": "nine-shot",
+            "why": "Curving it both ways on purpose teaches you how face and path work."
+          }
+        ],
+        "explanation": "Even with a decent path, an open face sends the ball right and curving."
+      },
+      {
+        "cause": "Poor aim",
+        "drills": [
+          {
+            "id": "aim-station",
+            "why": "Fixes alignment so you stop compensating."
+          }
+        ],
+        "explanation": "Aiming left to fight the slice makes the out-to-in swing worse."
+      }
+    ],
+    "group": "Full swing",
+    "id": "slice",
+    "name": "Slice",
+    "signs": [
+      "Ball starts left or straight, then curves well right",
+      "Divots point left of target",
+      "Weak, high ball flight with the driver"
+    ],
+    "summary": "The ball curves hard from left to right (for a right-hander) and loses distance."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Too far in-to-out",
+        "drills": [
+          {
+            "id": "stick-gate",
+            "why": "A straight gate stops the path going too far right."
+          },
+          {
+            "id": "chair-drill",
+            "why": "Standing up through impact makes the club flip and hook."
+          }
+        ],
+        "explanation": "Swinging too much from the inside sends the ball right and curving left."
+      },
+      {
+        "cause": "Hands flipping through impact",
+        "drills": [
+          {
+            "id": "feet-together",
+            "why": "Builds a smooth body turn that keeps the face stable."
+          },
+          {
+            "id": "step-through",
+            "why": "Gets the lower body leading so the hands don't take over."
+          }
+        ],
+        "explanation": "The face shuts quickly when the body stops turning."
+      }
+    ],
+    "group": "Full swing",
+    "id": "hook",
+    "name": "Hook",
+    "signs": [
+      "Ball starts right then dives left",
+      "Low, hot flight",
+      "Divots point right of target"
+    ],
+    "summary": "The ball curves hard from right to left and often runs into trouble."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Body stops rotating",
+        "drills": [
+          {
+            "id": "step-through",
+            "why": "Gets the body moving toward the target first."
+          },
+          {
+            "id": "chest-turn",
+            "why": "Trains a full turn through the ball."
+          }
+        ],
+        "explanation": "If the hips and chest stall, the arms deliver the club to the right."
+      },
+      {
+        "cause": "Aimed right",
+        "drills": [
+          {
+            "id": "aim-station",
+            "why": "Lines your body up with the target."
+          }
+        ],
+        "explanation": "Most amateurs aim right without knowing it."
+      }
+    ],
+    "group": "Full swing",
+    "id": "push",
+    "name": "Push",
+    "signs": [
+      "Ball starts right with little curve",
+      "Body feels stuck behind the ball",
+      "Often with long clubs"
+    ],
+    "summary": "The ball starts right of target and stays straight."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Out-to-in path with a square face",
+        "drills": [
+          {
+            "id": "headcover-outside",
+            "why": "Trains the club to approach from the inside."
+          },
+          {
+            "id": "stick-gate",
+            "why": "Shows your path immediately."
+          }
+        ],
+        "explanation": "The club travels across the ball but the face matches the path."
+      },
+      {
+        "cause": "Shoulders open at address",
+        "drills": [
+          {
+            "id": "aim-station",
+            "why": "Checks your shoulders, not just your feet."
+          }
+        ],
+        "explanation": "Open shoulders pull the swing left."
+      }
+    ],
+    "group": "Full swing",
+    "id": "pull",
+    "name": "Pull",
+    "signs": [
+      "Ball starts left with little curve",
+      "Divots point left",
+      "Shoulders open at impact"
+    ],
+    "summary": "The ball starts left of target and stays straight."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Low point behind the ball",
+        "drills": [
+          {
+            "id": "towel-behind",
+            "why": "Instant feedback when you hit behind it."
+          },
+          {
+            "id": "line-drill",
+            "why": "Moves your divots forward of the ball."
+          },
+          {
+            "id": "tee-ahead",
+            "why": "Trains a descending strike with the hands ahead."
+          }
+        ],
+        "explanation": "The club bottoms out too early, usually because weight stays back."
+      },
+      {
+        "cause": "Casting the club early",
+        "drills": [
+          {
+            "id": "pump-drill",
+            "why": "Rehearses keeping the angle into the downswing."
+          },
+          {
+            "id": "extended-shaft",
+            "why": "Shows if the wrists are flipping."
+          }
+        ],
+        "explanation": "Releasing the wrists at the top makes the club reach the ground early."
+      }
+    ],
+    "group": "Full swing",
+    "id": "fat",
+    "name": "Fat shots",
+    "signs": [
+      "Big divot behind the ball",
+      "Ball flies short and low",
+      "Jarring feel at impact"
+    ],
+    "summary": "The club hits the ground before the ball, so the shot comes up short."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Standing up through impact",
+        "drills": [
+          {
+            "id": "chair-drill",
+            "why": "Keeps your hips back so you stay in posture."
+          },
+          {
+            "id": "towel-behind",
+            "why": "Encourages a forward strike without lifting."
+          }
+        ],
+        "explanation": "Losing your posture lifts the club off the ground."
+      },
+      {
+        "cause": "Trying to help the ball up",
+        "drills": [
+          {
+            "id": "tee-ahead",
+            "why": "Teaches that hitting down sends the ball up."
+          },
+          {
+            "id": "line-drill",
+            "why": "Moves the bottom of the swing forward."
+          }
+        ],
+        "explanation": "Scooping makes the leading edge hit the ball."
+      }
+    ],
+    "group": "Full swing",
+    "id": "thin",
+    "name": "Thin and topped shots",
+    "signs": [
+      "Ball shoots low along the ground",
+      "Stinging feeling in the hands",
+      "No divot"
+    ],
+    "summary": "The club catches the ball near its middle or top: low runners and tops."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Weight moving toward the toes",
+        "drills": [
+          {
+            "id": "feet-together",
+            "why": "Builds balance in the middle of the feet."
+          },
+          {
+            "id": "chair-drill",
+            "why": "Stops the hips moving toward the ball."
+          }
+        ],
+        "explanation": "Falling toward the ball moves the hosel into it."
+      },
+      {
+        "cause": "Hands moving away from the body",
+        "drills": [
+          {
+            "id": "arm-connection",
+            "why": "Keeps the arms connected to the turn."
+          },
+          {
+            "id": "tee-gate-driver",
+            "why": "Shows heel strikes immediately."
+          }
+        ],
+        "explanation": "The arms push out in the downswing."
+      }
+    ],
+    "group": "Full swing",
+    "id": "shank",
+    "name": "Shanks",
+    "signs": [
+      "Ball flies almost sideways right",
+      "Contact on the hosel",
+      "Often comes in bunches"
+    ],
+    "summary": "The ball shoots off the hosel sharply right."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Adding loft at impact",
+        "drills": [
+          {
+            "id": "tee-ahead",
+            "why": "Teaches shaft lean and compression."
+          },
+          {
+            "id": "extended-shaft",
+            "why": "Stops the wrists flipping."
+          },
+          {
+            "id": "trajectory-ladder",
+            "why": "Teaches you to control launch height on purpose."
+          }
+        ],
+        "explanation": "Flipping the hands adds loft and spin."
+      },
+      {
+        "cause": "Hanging back",
+        "drills": [
+          {
+            "id": "step-through",
+            "why": "Gets the weight moving forward."
+          },
+          {
+            "id": "line-drill",
+            "why": "Moves the strike forward."
+          }
+        ],
+        "explanation": "Weight on the trail foot adds loft."
+      }
+    ],
+    "group": "Full swing",
+    "id": "weak-flight",
+    "name": "Weak, high ball flight",
+    "signs": [
+      "High, spinny flight",
+      "Short with every club",
+      "No 'thump' at impact"
+    ],
+    "summary": "Shots balloon and lose distance, especially into the wind."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Sliding instead of turning",
+        "drills": [
+          {
+            "id": "chest-turn",
+            "why": "Trains a turn around a steady head."
+          },
+          {
+            "id": "nine-to-three",
+            "why": "Short swings make a centred turn easier."
+          },
+          {
+            "id": "feet-together",
+            "why": "You can't sway with your feet together."
+          }
+        ],
+        "explanation": "The hips move sideways rather than rotating."
+      }
+    ],
+    "group": "Full swing",
+    "id": "sway",
+    "name": "Sway",
+    "signs": [
+      "Head moves right in the backswing",
+      "Weight on the outside of the trail foot",
+      "Inconsistent strike"
+    ],
+    "summary": "The hips and head slide away from the target instead of turning."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Hips thrusting toward the ball",
+        "drills": [
+          {
+            "id": "chair-drill",
+            "why": "The classic feedback for keeping the hips back."
+          },
+          {
+            "id": "feet-together",
+            "why": "Encourages a turn instead of a thrust."
+          }
+        ],
+        "explanation": "The lower body pushes forward instead of turning."
+      }
+    ],
+    "group": "Full swing",
+    "id": "early-extension",
+    "name": "Early extension",
+    "signs": [
+      "Belt buckle moves toward the ball",
+      "Thin or blocked shots",
+      "Hooks when the hands flip"
+    ],
+    "summary": "The hips move toward the ball in the downswing and you stand up."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Upper body starting the downswing",
+        "drills": [
+          {
+            "id": "step-through",
+            "why": "Lets the lower body lead."
+          },
+          {
+            "id": "pump-drill",
+            "why": "Rehearses the drop into the slot."
+          },
+          {
+            "id": "headcover-outside",
+            "why": "Punishes an outside path."
+          }
+        ],
+        "explanation": "The shoulders spin before the hips."
+      }
+    ],
+    "group": "Full swing",
+    "id": "over-the-top",
+    "name": "Over the top",
+    "signs": [
+      "Club comes down steeply from outside",
+      "Pulls and slices",
+      "Divots point left"
+    ],
+    "summary": "The shoulders throw the club outside the plane at the start of the downswing."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Releasing the wrist angle early",
+        "drills": [
+          {
+            "id": "pump-drill",
+            "why": "Rehearses keeping the angle."
+          },
+          {
+            "id": "tee-ahead",
+            "why": "Rewards hands-ahead impact."
+          },
+          {
+            "id": "extended-shaft",
+            "why": "Shows a flip straight away."
+          }
+        ],
+        "explanation": "Holding on to the angle stores speed for impact."
+      }
+    ],
+    "group": "Full swing",
+    "id": "casting",
+    "name": "Casting",
+    "signs": [
+      "Club throws out early",
+      "Weak, high shots or fat shots",
+      "Little shaft lean at impact"
+    ],
+    "summary": "The wrists release at the top, losing power and control."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Changing distance from the ball",
+        "drills": [
+          {
+            "id": "tee-gate-driver",
+            "why": "Shows heel and toe misses immediately."
+          },
+          {
+            "id": "feet-together",
+            "why": "Builds a centred, repeatable swing."
+          }
+        ],
+        "explanation": "Standing closer or further each swing moves the strike."
+      }
+    ],
+    "group": "Full swing",
+    "id": "off-center",
+    "name": "Heel and toe strikes",
+    "signs": [
+      "Distance varies a lot",
+      "Hooks off the toe, slices off the heel",
+      "Marks on the face are scattered"
+    ],
+    "summary": "Contact all over the face, costing distance and direction."
+  },
+  {
+    "causes": [
+      {
+        "cause": "No pause at the top",
+        "drills": [
+          {
+            "id": "step-through",
+            "why": "Builds a natural pause while the foot plants."
+          },
+          {
+            "id": "pump-drill",
+            "why": "Slows the transition down."
+          },
+          {
+            "id": "feet-together",
+            "why": "Rewards a smooth rhythm."
+          }
+        ],
+        "explanation": "The body and arms get out of sync."
+      }
+    ],
+    "group": "Full swing",
+    "id": "rushed-tempo",
+    "name": "Rushed transition",
+    "signs": [
+      "Quick, short backswing",
+      "Loss of balance",
+      "Inconsistent contact"
+    ],
+    "summary": "The downswing starts with a jerk before the backswing is complete."
+  },
+  {
+    "causes": [
+      {
+        "cause": "No system for partial swings",
+        "drills": [
+          {
+            "id": "wedge-clock",
+            "why": "Gives you three repeatable lengths per wedge."
+          },
+          {
+            "id": "wedge-ladder",
+            "why": "Trains small adjustments in distance."
+          },
+          {
+            "id": "random-distances",
+            "why": "Tests the system the way the course does."
+          }
+        ],
+        "explanation": "Feel alone isn't reliable under pressure."
+      },
+      {
+        "cause": "Decelerating",
+        "drills": [
+          {
+            "id": "landing-towel",
+            "why": "Focuses on landing spot with an accelerating stroke."
+          },
+          {
+            "id": "extended-shaft",
+            "why": "Keeps the hands and club moving together."
+          }
+        ],
+        "explanation": "Slowing down to hit it shorter leads to fat and thin shots."
+      }
+    ],
+    "group": "Short game",
+    "id": "wedge-distance",
+    "name": "Poor wedge distance control",
+    "signs": [
+      "Pitches inconsistent in distance",
+      "Guessing the swing on half shots",
+      "Big misses from 50–100 yards"
+    ],
+    "summary": "Partial wedges come up short or fly long."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Low point behind the ball",
+        "drills": [
+          {
+            "id": "brush-drill",
+            "why": "Moves the brush ahead of the ball."
+          },
+          {
+            "id": "lead-hand-chip",
+            "why": "Stops the trail hand flipping."
+          }
+        ],
+        "explanation": "Weight back and wrists flipping move the bottom of the stroke back."
+      },
+      {
+        "cause": "Arms disconnected from the body",
+        "drills": [
+          {
+            "id": "arm-connection",
+            "why": "Keeps the chest and arms working together."
+          }
+        ],
+        "explanation": "The stroke becomes handsy and inconsistent."
+      }
+    ],
+    "group": "Short game",
+    "id": "chunked-chips",
+    "name": "Chunked chips",
+    "signs": [
+      "Ball travels a few feet",
+      "Big divot behind the ball",
+      "Fear on tight lies"
+    ],
+    "summary": "The club digs into the turf before the ball and it goes nowhere."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Lifting up to avoid chunking",
+        "drills": [
+          {
+            "id": "brush-drill",
+            "why": "Teaches a forward brush instead of a lift."
+          },
+          {
+            "id": "hoop-landing",
+            "why": "Focuses on landing spot and steady height."
+          }
+        ],
+        "explanation": "Raising the body raises the club."
+      },
+      {
+        "cause": "Wrong club for the shot",
+        "drills": [
+          {
+            "id": "three-club",
+            "why": "Shows which club makes the shot easy."
+          }
+        ],
+        "explanation": "Too much loft makes chipping harder."
+      }
+    ],
+    "group": "Short game",
+    "id": "bladed-chips",
+    "name": "Bladed chips",
+    "signs": [
+      "Low, fast chips",
+      "Ball runs well past the hole",
+      "Often after a chunk"
+    ],
+    "summary": "The leading edge hits the ball and it shoots across the green."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Entering the sand in the wrong spot",
+        "drills": [
+          {
+            "id": "sand-line",
+            "why": "Shows exactly where the club enters."
+          },
+          {
+            "id": "tee-in-sand",
+            "why": "Gives a clear target under the ball."
+          }
+        ],
+        "explanation": "Too far behind or too deep."
+      },
+      {
+        "cause": "Decelerating",
+        "drills": [
+          {
+            "id": "dollar-bill",
+            "why": "Teaches how much sand to take with a committed swing."
+          }
+        ],
+        "explanation": "Bunker shots need a full swing and finish."
+      }
+    ],
+    "group": "Bunker",
+    "id": "bunker-left-in",
+    "name": "Leaving it in the bunker",
+    "signs": [
+      "Ball stays in the sand",
+      "Club digs deep",
+      "Short follow-through"
+    ],
+    "summary": "The ball stays in the bunker or barely gets out."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Hitting the ball first",
+        "drills": [
+          {
+            "id": "sand-line",
+            "why": "Moves your entry point behind the ball."
+          },
+          {
+            "id": "dollar-bill",
+            "why": "Trains a shallow, consistent scoop of sand."
+          }
+        ],
+        "explanation": "The club must hit sand before the ball."
+      },
+      {
+        "cause": "No distance control",
+        "drills": [
+          {
+            "id": "bunker-ladder",
+            "why": "Builds short, medium and long splash shots."
+          }
+        ],
+        "explanation": "Only one bunker swing."
+      }
+    ],
+    "group": "Bunker",
+    "id": "bunker-skull",
+    "name": "Skulling bunker shots",
+    "signs": [
+      "Ball flies low and long",
+      "No sand thrown",
+      "Fear of the shot"
+    ],
+    "summary": "The club hits the ball first and it flies over the green."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Poor speed control",
+        "drills": [
+          {
+            "id": "lag-ladder",
+            "why": "Trains small differences in pace."
+          },
+          {
+            "id": "fringe-drill",
+            "why": "Pure speed practice without a hole."
+          },
+          {
+            "id": "eyes-on-hole",
+            "why": "Lets your eyes set the distance."
+          }
+        ],
+        "explanation": "Speed matters more than line on long putts."
+      }
+    ],
+    "group": "Putting",
+    "id": "three-putts",
+    "name": "Three-putts",
+    "signs": [
+      "First putts often 5+ feet short or long",
+      "Poor feel for speed",
+      "Rushing long putts"
+    ],
+    "summary": "Long putts finish too far away, leaving tough second putts."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Face not square at impact",
+        "drills": [
+          {
+            "id": "putting-gate",
+            "why": "Shows the start line instantly."
+          },
+          {
+            "id": "clock-drill",
+            "why": "Covers every break under pressure."
+          }
+        ],
+        "explanation": "Short putts are mostly about the face."
+      },
+      {
+        "cause": "Pressure and routine",
+        "drills": [
+          {
+            "id": "circle-drill",
+            "why": "Builds streaks and confidence."
+          },
+          {
+            "id": "eyes-on-hole",
+            "why": "Takes tension out of the stroke."
+          }
+        ],
+        "explanation": "Nerves change the stroke."
+      }
+    ],
+    "group": "Putting",
+    "id": "short-putts",
+    "name": "Missing short putts",
+    "signs": [
+      "Misses from 3–6 feet",
+      "Tension over short putts",
+      "Pushing or pulling them"
+    ],
+    "summary": "Putts inside 6 feet slip by the edge."
+  },
+  {
+    "causes": [
+      {
+        "cause": "Aim",
+        "drills": [
+          {
+            "id": "spot-putt",
+            "why": "Aim at a close spot instead of the hole."
+          },
+          {
+            "id": "chalk-line",
+            "why": "Shows your true aim and stroke."
+          }
+        ],
+        "explanation": "The putter face points off line at address."
+      },
+      {
+        "cause": "Face rotation in the stroke",
+        "drills": [
+          {
+            "id": "putting-gate",
+            "why": "Rewards a square face at impact."
+          },
+          {
+            "id": "chalk-line",
+            "why": "Reveals face closing or opening."
+          }
+        ],
+        "explanation": "The face opens or closes through impact."
+      }
+    ],
+    "group": "Putting",
+    "id": "start-line",
+    "name": "Poor start line",
+    "signs": [
+      "Good reads still miss",
+      "Ball starts left or right of your spot",
+      "Inconsistent roll"
+    ],
+    "summary": "The ball starts off your intended line."
+  }
+]

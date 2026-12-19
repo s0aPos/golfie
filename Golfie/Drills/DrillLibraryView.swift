@@ -13,10 +13,12 @@ enum SavedDrills {
 }
 
 struct DrillLibraryView: View {
+    var header: AnyView? = nil
     @State private var group: DrillGroup?
     @State private var focus: DrillFocus?
     @State private var search = ""
     @State private var savedOnly = false
+    @State private var cameraOnly = false
     @AppStorage(SavedDrills.key) private var savedRaw = ""
     @Query(sort: \DrillLog.date, order: .reverse) private var logs: [DrillLog]
 
@@ -34,6 +36,7 @@ struct DrillLibraryView: View {
             (group == nil || d.group == group) &&
             (focus == nil || d.focus.contains(focus!)) &&
             (!savedOnly || saved.contains(d.id)) &&
+            (!cameraOnly || d.camera != nil) &&
             (q.isEmpty || d.name.lowercased().contains(q) || d.summary.lowercased().contains(q)
                 || d.equipment.joined(separator: " ").lowercased().contains(q))
         }
@@ -42,7 +45,7 @@ struct DrillLibraryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                if !logs.isEmpty { PracticeSummaryCard(logs: logs) }
+                if let header { header }
 
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Neu.textSecondary)
@@ -56,8 +59,9 @@ struct DrillLibraryView: View {
                 .padding(14).neuInset(radius: 14)
 
                 chipRow {
-                    chip("All", selected: group == nil && !savedOnly) { group = nil; savedOnly = false }
+                    chip("All", selected: group == nil && !savedOnly && !cameraOnly) { group = nil; savedOnly = false; cameraOnly = false }
                     chip("★ Saved", selected: savedOnly) { savedOnly.toggle() }
+                    chip("📷 Camera", selected: cameraOnly) { cameraOnly.toggle() }
                     ForEach(DrillGroup.allCases) { g in
                         chip(g.rawValue, selected: group == g) { group = group == g ? nil : g }
                     }
@@ -92,8 +96,6 @@ struct DrillLibraryView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .neuScreen()
-        .navigationTitle("Drills Library")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func chipRow<C: View>(@ViewBuilder _ content: () -> C) -> some View {
@@ -140,9 +142,13 @@ struct DrillRow: View {
                 HStack(spacing: 6) {
                     Text(drill.name).font(.rounded(16, .bold)).lineLimit(1)
                     if saved { Image(systemName: "star.fill").font(.system(size: 11)).foregroundStyle(.yellow) }
+                    if drill.camera != nil {
+                        Image(systemName: "camera.fill").font(.system(size: 10)).foregroundStyle(Neu.accent)
+                            .accessibilityLabel("Camera supported")
+                    }
                 }
                 if let last {
-                    Label("Last: \(DrillProgressSummary.resultText(last, drill.scoring)) · \(last.date.formatted(.relative(presentation: .named)))",
+                    Label("Last: \(DrillProgressSummary.resultText(last, drill.scoring(for: last.level))) · \(last.date.formatted(.relative(presentation: .named)))",
                           systemImage: "checkmark.circle.fill")
                         .font(.rounded(11, .semibold)).foregroundStyle(Neu.positive).lineLimit(1)
                 } else {
@@ -185,111 +191,7 @@ struct LevelStars: View {
     }
 }
 
-// MARK: - Detail
-
-struct GolfDrillDetailView: View {
-    let drill: GolfDrill
-    @AppStorage(SavedDrills.key) private var savedRaw = ""
-    @State private var logging = false
-
-    private var isSaved: Bool { SavedDrills.ids(savedRaw).contains(drill.id) }
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(drill.name).font(.rounded(28, .heavy))
-                    Text(drill.summary).font(.rounded(15)).foregroundStyle(Neu.textSecondary)
-                    FlowTags(tags: [drill.group.rawValue] + drill.focus.map(\.rawValue))
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
-                    SectionTitle(text: "Setup")
-                    DrillDiagramView(diagram: drill.diagram)
-                        .aspectRatio(1.45, contentMode: .fit)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .padding(6).neuInset(radius: 20)
-                    DiagramLegend(diagram: drill.diagram)
-                }
-
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                    StatTile(title: "Level", value: ["Beginner", "Intermediate", "Advanced"][max(0, min(2, drill.level - 1))])
-                    StatTile(title: "Time", value: "\(drill.minutes) min")
-                    StatTile(title: "Where", value: drill.place.rawValue)
-                }
-
-                DrillHistoryCard(drill: drill)
-
-                NeuCard {
-                    SectionTitle(text: "What you need")
-                    ForEach(drill.equipment, id: \.self) { e in
-                        Label(e, systemImage: "checkmark.circle.fill").font(.rounded(14, .medium))
-                            .foregroundStyle(Neu.text).labelStyle(AccentIconLabelStyle())
-                    }
-                }
-
-                NeuCard {
-                    SectionTitle(text: "Why it works")
-                    Text(drill.why).font(.rounded(14)).foregroundStyle(Neu.text).fixedSize(horizontal: false, vertical: true)
-                }
-
-                NeuCard {
-                    SectionTitle(text: "How to do it")
-                    ForEach(Array(drill.steps.enumerated()), id: \.offset) { i, step in
-                        HStack(alignment: .top, spacing: 12) {
-                            Text("\(i + 1)").font(.rounded(14, .heavy)).foregroundStyle(Neu.accent)
-                                .frame(width: 30, height: 30).neuInset(radius: 10)
-                            Text(step).font(.rounded(14)).fixedSize(horizontal: false, vertical: true)
-                                .padding(.top, 5)
-                        }
-                    }
-                }
-
-                NeuCard {
-                    HStack(spacing: 10) {
-                        Image(systemName: "flag.checkered").foregroundStyle(Neu.accent)
-                        SectionTitle(text: "Goal")
-                    }
-                    Text(drill.goal).font(.rounded(15, .semibold)).fixedSize(horizontal: false, vertical: true)
-                }
-
-                if !drill.tips.isEmpty {
-                    NeuCard {
-                        SectionTitle(text: "Tips")
-                        ForEach(drill.tips, id: \.self) { t in
-                            HStack(alignment: .top, spacing: 10) {
-                                Image(systemName: "lightbulb.fill").font(.system(size: 13)).foregroundStyle(.yellow).padding(.top, 2)
-                                Text(t).font(.rounded(13)).foregroundStyle(Neu.textSecondary).fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                    }
-                }
-
-                NeuNote("Instructions assume a right-handed golfer. Left-handers: mirror the diagram.")
-            }
-            .padding(20)
-        }
-        .neuScreen()
-        .navigationTitle(drill.group.rawValue)
-        .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $logging) { LogDrillSheet(drill: drill) }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { logging = true } label: { Label("Log", systemImage: "plus") }
-                    .accessibilityLabel("Log a session")
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { savedRaw = SavedDrills.toggle(drill.id, in: savedRaw) } label: {
-                    Image(systemName: isSaved ? "star.fill" : "star").foregroundStyle(isSaved ? .yellow : Neu.text)
-                }
-                .accessibilityLabel(isSaved ? "Remove from saved" : "Save drill")
-                .sensoryFeedback(.selection, trigger: isSaved)
-            }
-        }
-    }
-}
-
-private struct AccentIconLabelStyle: LabelStyle {
+struct AccentIconLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 10) {
             configuration.icon.foregroundStyle(Neu.accent)

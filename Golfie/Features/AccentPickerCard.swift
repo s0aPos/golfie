@@ -38,7 +38,7 @@ struct AccentPickerCard: View {
             }
             .accessibilityHidden(true)
 
-            Text("Results stay green for good and red for bad whatever accent you pick, so strokes gained and drill passes always read the same.")
+            Text("Results stay green for good and red for bad whatever accent you pick, so drill passes and misses always read the same.")
                 .font(.rounded(12)).foregroundStyle(Neu.textSecondary)
 
             if store.hex != AccentStore.defaultHex {

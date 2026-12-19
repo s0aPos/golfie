@@ -30,7 +30,7 @@ struct BackupCard: View {
                     .font(.rounded(11, .semibold))
                     .foregroundStyle(overdue ? .orange : Neu.positive)
             }
-            NeuNote("Saves your rounds, courses, bag, sim sessions, drill practice, putting history and settings to one file. Keep it in iCloud Drive so it survives a lost phone or reinstall. Putting videos aren't included.")
+            NeuNote("Saves your drill practice, sessions, plans, programs, clip notes and drawings, sim sessions, putting history and settings to one file. Keep it in iCloud Drive so it survives a lost phone or reinstall. Videos aren’t included.")
 
             Button(action: export) {
                 Label("Back up to Files", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, alignment: .leading)

@@ -2,8 +2,8 @@ import SwiftUI
 
 /// A top-down setup diagram described as data. Coordinates are 0…1 across the width (x) and height (y),
 /// with the target at the TOP (y = 0). A right-handed golfer stands to the LEFT of the ball, facing right.
-struct DrillDiagram: Hashable {
-    enum Surface: Hashable { case grass, green, sand, mat, fringeToGreen, bunkerToGreen }
+struct DrillDiagram: Hashable, Codable {
+    enum Surface: String, Hashable, Codable { case grass, green, sand, mat, fringeToGreen, bunkerToGreen }
 
     enum Element: Hashable {
         case ball(Double, Double)
@@ -25,6 +25,59 @@ struct DrillDiagram: Hashable {
 
     var surface: Surface
     var elements: [Element]
+}
+
+/// JSON form, e.g. {"t":"ball","x":0.47,"y":0.6} or {"t":"stick","x1":0.3,"y1":0.9,"x2":0.3,"y2":0.1}.
+extension DrillDiagram.Element: Codable {
+    private enum K: String, CodingKey { case t, x, y, x1, y1, x2, y2, w, h, r, pts, text }
+
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: K.self)
+        func v(_ k: K) throws -> Double { try c.decode(Double.self, forKey: k) }
+        switch try c.decode(String.self, forKey: .t) {
+        case "ball": self = .ball(try v(.x), try v(.y))
+        case "tee": self = .tee(try v(.x), try v(.y))
+        case "coin": self = .coin(try v(.x), try v(.y))
+        case "hole": self = .hole(try v(.x), try v(.y))
+        case "flag": self = .flag(try v(.x), try v(.y))
+        case "headcover": self = .headcover(try v(.x), try v(.y))
+        case "golfer": self = .golfer(try v(.x), try v(.y))
+        case "chair": self = .chair(try v(.x), try v(.y))
+        case "stick": self = .stick(try v(.x1), try v(.y1), try v(.x2), try v(.y2))
+        case "line": self = .line(try v(.x1), try v(.y1), try v(.x2), try v(.y2))
+        case "towel": self = .towel(try v(.x), try v(.y), try v(.w), try v(.h))
+        case "zone": self = .zone(try v(.x), try v(.y), try v(.r))
+        case "ring": self = .ring(try v(.x), try v(.y), try v(.r))
+        case "path": self = .path(try c.decode([Double].self, forKey: .pts))
+        case "label": self = .label(try c.decode(String.self, forKey: .text), try v(.x), try v(.y))
+        case let other: throw DecodingError.dataCorruptedError(forKey: .t, in: c, debugDescription: "Unknown element \(other)")
+        }
+    }
+
+    func encode(to e: Encoder) throws {
+        var c = e.container(keyedBy: K.self)
+        func pt(_ t: String, _ x: Double, _ y: Double) throws { try c.encode(t, forKey: .t); try c.encode(x, forKey: .x); try c.encode(y, forKey: .y) }
+        func seg(_ t: String, _ a: Double, _ b: Double, _ cc: Double, _ dd: Double) throws {
+            try c.encode(t, forKey: .t); try c.encode(a, forKey: .x1); try c.encode(b, forKey: .y1); try c.encode(cc, forKey: .x2); try c.encode(dd, forKey: .y2)
+        }
+        switch self {
+        case .ball(let x, let y): try pt("ball", x, y)
+        case .tee(let x, let y): try pt("tee", x, y)
+        case .coin(let x, let y): try pt("coin", x, y)
+        case .hole(let x, let y): try pt("hole", x, y)
+        case .flag(let x, let y): try pt("flag", x, y)
+        case .headcover(let x, let y): try pt("headcover", x, y)
+        case .golfer(let x, let y): try pt("golfer", x, y)
+        case .chair(let x, let y): try pt("chair", x, y)
+        case .stick(let a, let b, let cc, let dd): try seg("stick", a, b, cc, dd)
+        case .line(let a, let b, let cc, let dd): try seg("line", a, b, cc, dd)
+        case .towel(let x, let y, let w, let h): try pt("towel", x, y); try c.encode(w, forKey: .w); try c.encode(h, forKey: .h)
+        case .zone(let x, let y, let r): try pt("zone", x, y); try c.encode(r, forKey: .r)
+        case .ring(let x, let y, let r): try pt("ring", x, y); try c.encode(r, forKey: .r)
+        case .path(let pts): try c.encode("path", forKey: .t); try c.encode(pts, forKey: .pts)
+        case .label(let text, let x, let y): try pt("label", x, y); try c.encode(text, forKey: .text)
+        }
+    }
 }
 
 /// Draws a `DrillDiagram` on a neumorphic inset panel.

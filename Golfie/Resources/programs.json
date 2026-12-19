@@ -1,0 +1,170 @@
+[
+  {
+    "id": "fix-slice",
+    "level": "All levels",
+    "name": "Fix your slice",
+    "summary": "Four weeks to straighten your driver: aim, face, path, then pressure.",
+    "weeks": [
+      {
+        "focus": "Aim and face",
+        "sessions": [
+          "slice-fix",
+          "home-session"
+        ],
+        "title": "Week 1"
+      },
+      {
+        "focus": "Path from the inside",
+        "sessions": [
+          "slice-fix",
+          "driver-consistency"
+        ],
+        "title": "Week 2"
+      },
+      {
+        "focus": "Sequence and strike",
+        "sessions": [
+          "driver-consistency",
+          "iron-strike"
+        ],
+        "title": "Week 3"
+      },
+      {
+        "focus": "Under pressure",
+        "sessions": [
+          "driver-consistency",
+          "range-warmup"
+        ],
+        "title": "Week 4"
+      }
+    ]
+  },
+  {
+    "id": "short-game-sharpener",
+    "level": "All levels",
+    "name": "Short-game sharpener",
+    "summary": "Four weeks of chipping, pitching and bunker play that lower scores fast.",
+    "weeks": [
+      {
+        "focus": "Contact",
+        "sessions": [
+          "short-game",
+          "bunker-basics"
+        ],
+        "title": "Week 1"
+      },
+      {
+        "focus": "Distance control",
+        "sessions": [
+          "wedge-distance",
+          "short-game"
+        ],
+        "title": "Week 2"
+      },
+      {
+        "focus": "Bunkers",
+        "sessions": [
+          "bunker-basics",
+          "short-game"
+        ],
+        "title": "Week 3"
+      },
+      {
+        "focus": "Scoring",
+        "sessions": [
+          "short-game",
+          "wedge-distance"
+        ],
+        "title": "Week 4"
+      }
+    ]
+  },
+  {
+    "id": "putting-program",
+    "level": "All levels",
+    "name": "Putt like a pro",
+    "summary": "Three weeks: start line, speed, then pressure.",
+    "weeks": [
+      {
+        "focus": "Start line",
+        "sessions": [
+          "putting-short",
+          "putting-short"
+        ],
+        "title": "Week 1"
+      },
+      {
+        "focus": "Speed",
+        "sessions": [
+          "putting-pressure",
+          "putting-short"
+        ],
+        "title": "Week 2"
+      },
+      {
+        "focus": "Pressure",
+        "sessions": [
+          "putting-pressure",
+          "putting-pressure"
+        ],
+        "title": "Week 3"
+      }
+    ]
+  },
+  {
+    "id": "beginner-foundations",
+    "level": "Beginner",
+    "name": "Beginner foundations",
+    "summary": "Six weeks to build a reliable swing and short game from scratch.",
+    "weeks": [
+      {
+        "focus": "Balance and aim",
+        "sessions": [
+          "foundations",
+          "home-session"
+        ],
+        "title": "Week 1"
+      },
+      {
+        "focus": "Solid contact",
+        "sessions": [
+          "foundations",
+          "iron-strike"
+        ],
+        "title": "Week 2"
+      },
+      {
+        "focus": "Short game",
+        "sessions": [
+          "short-game",
+          "putting-short"
+        ],
+        "title": "Week 3"
+      },
+      {
+        "focus": "Wedges",
+        "sessions": [
+          "wedge-distance",
+          "foundations"
+        ],
+        "title": "Week 4"
+      },
+      {
+        "focus": "Driver",
+        "sessions": [
+          "driver-consistency",
+          "putting-pressure"
+        ],
+        "title": "Week 5"
+      },
+      {
+        "focus": "Put it together",
+        "sessions": [
+          "full-bag",
+          "range-warmup"
+        ],
+        "title": "Week 6"
+      }
+    ]
+  }
+]

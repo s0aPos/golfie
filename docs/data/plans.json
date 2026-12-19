@@ -1,0 +1,374 @@
+[
+  {
+    "blocks": [
+      {
+        "drill": "feet-together",
+        "level": "easier",
+        "minutes": 5,
+        "note": "Wedge, then 7 iron. Smooth."
+      },
+      {
+        "drill": "aim-station",
+        "level": "standard",
+        "minutes": 3
+      },
+      {
+        "drill": "nine-to-three",
+        "level": "standard",
+        "minutes": 6
+      },
+      {
+        "drill": "fairway-finder",
+        "level": "easier",
+        "minutes": 6
+      }
+    ],
+    "id": "range-warmup",
+    "name": "Range warm-up",
+    "place": "Range",
+    "summary": "A short warm-up before you play: rhythm, aim and strike."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "feet-together",
+        "level": "harder",
+        "minutes": 8
+      },
+      {
+        "drill": "tee-gate-driver",
+        "level": "standard",
+        "minutes": 12
+      },
+      {
+        "drill": "headcover-outside",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "fairway-finder",
+        "level": "standard",
+        "minutes": 15
+      }
+    ],
+    "id": "driver-consistency",
+    "name": "Driver consistency",
+    "place": "Range",
+    "summary": "Centre-face strikes and a reliable path with the driver."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "nine-to-three",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "towel-behind",
+        "level": "standard",
+        "minutes": 12
+      },
+      {
+        "drill": "line-drill",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "tee-ahead",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "nine-shot",
+        "level": "easier",
+        "minutes": 5
+      }
+    ],
+    "id": "iron-strike",
+    "name": "Iron strike",
+    "place": "Range",
+    "summary": "Ball-first contact and a forward low point."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "wedge-clock",
+        "level": "standard",
+        "minutes": 15
+      },
+      {
+        "drill": "wedge-ladder",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "random-distances",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "trajectory-ladder",
+        "level": "easier",
+        "minutes": 5
+      }
+    ],
+    "id": "wedge-distance",
+    "name": "Wedge distance",
+    "place": "Range",
+    "summary": "Build and test a distance system for partial wedges."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "brush-drill",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "hoop-landing",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "three-club",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "lead-hand-chip",
+        "level": "standard",
+        "minutes": 7
+      },
+      {
+        "drill": "par-18",
+        "level": "standard",
+        "minutes": 25
+      }
+    ],
+    "id": "short-game",
+    "name": "Short game",
+    "place": "Short-game area",
+    "summary": "Chipping contact, landing spots and a scoring game."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "sand-line",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "dollar-bill",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "tee-in-sand",
+        "level": "standard",
+        "minutes": 6
+      },
+      {
+        "drill": "bunker-ladder",
+        "level": "standard",
+        "minutes": 8
+      }
+    ],
+    "id": "bunker-basics",
+    "name": "Bunker basics",
+    "place": "Bunker",
+    "summary": "Get out every time, then control the distance."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "putting-gate",
+        "level": "standard",
+        "minutes": 6
+      },
+      {
+        "drill": "lag-ladder",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "clock-drill",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "circle-drill",
+        "level": "standard",
+        "minutes": 8
+      }
+    ],
+    "id": "putting-pressure",
+    "name": "Putting pressure",
+    "place": "Practice green",
+    "summary": "Start line, speed and short putts under pressure."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "feet-together",
+        "level": "standard",
+        "minutes": 5
+      },
+      {
+        "drill": "tee-gate-driver",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "towel-behind",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "wedge-clock",
+        "level": "standard",
+        "minutes": 15
+      },
+      {
+        "drill": "hoop-landing",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "sand-line",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "lag-ladder",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "clock-drill",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "fairway-finder",
+        "level": "standard",
+        "minutes": 10
+      }
+    ],
+    "id": "full-bag",
+    "name": "Full bag",
+    "place": "Range + short-game area",
+    "summary": "A complete session: long game, wedges, short game and putting."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "aim-station",
+        "level": "standard",
+        "minutes": 5
+      },
+      {
+        "drill": "split-hands",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "headcover-outside",
+        "level": "standard",
+        "minutes": 12
+      },
+      {
+        "drill": "stick-gate",
+        "level": "standard",
+        "minutes": 10
+      },
+      {
+        "drill": "fairway-finder",
+        "level": "easier",
+        "minutes": 8
+      }
+    ],
+    "id": "slice-fix",
+    "name": "Slice fix",
+    "place": "Range",
+    "summary": "Aim, path and face work to straighten out a slice."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "spot-putt",
+        "level": "standard",
+        "minutes": 5
+      },
+      {
+        "drill": "putting-gate",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "chalk-line",
+        "level": "standard",
+        "minutes": 6
+      },
+      {
+        "drill": "circle-drill",
+        "level": "standard",
+        "minutes": 6
+      }
+    ],
+    "id": "putting-short",
+    "name": "Short putts",
+    "place": "Practice green",
+    "summary": "Face control and confidence inside 6 feet."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "aim-station",
+        "level": "easier",
+        "minutes": 5
+      },
+      {
+        "drill": "feet-together",
+        "level": "easier",
+        "minutes": 8
+      },
+      {
+        "drill": "nine-to-three",
+        "level": "easier",
+        "minutes": 10
+      },
+      {
+        "drill": "towel-behind",
+        "level": "easier",
+        "minutes": 7
+      }
+    ],
+    "id": "foundations",
+    "name": "Foundations",
+    "place": "Range",
+    "summary": "Balance, aim and solid contact for newer golfers."
+  },
+  {
+    "blocks": [
+      {
+        "drill": "chest-turn",
+        "level": "standard",
+        "minutes": 6
+      },
+      {
+        "drill": "chair-drill",
+        "level": "standard",
+        "minutes": 8
+      },
+      {
+        "drill": "split-hands",
+        "level": "easier",
+        "minutes": 6
+      }
+    ],
+    "id": "home-session",
+    "name": "At home",
+    "place": "Home",
+    "summary": "Rotation and posture work you can do in the living room."
+  }
+]

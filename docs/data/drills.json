@@ -1,0 +1,4701 @@
+[
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 20,
+          "metric": "headSway"
+        }
+      ],
+      "mode": "review",
+      "note": "Pause on the impact frame: the face should be between the tees and the head should be behind the ball.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.62
+        },
+        {
+          "t": "tee",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "tee",
+          "x": 0.4,
+          "y": 0.62
+        },
+        {
+          "t": "tee",
+          "x": 0.54,
+          "y": 0.62
+        },
+        {
+          "t": "label",
+          "text": "heel",
+          "x": 0.4,
+          "y": 0.71
+        },
+        {
+          "t": "label",
+          "text": "toe",
+          "x": 0.54,
+          "y": 0.71
+        },
+        {
+          "pts": [
+            0.47,
+            0.6,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "2 tees",
+      "Driver"
+    ],
+    "faults": [
+      "shank",
+      "off-center"
+    ],
+    "feel": "A full, unhurried swing where the clubhead arrives back exactly where it started at address, and the strike feels solid and quiet.",
+    "focus": [
+      "Strike",
+      "Path"
+    ],
+    "goal": "8 of 10 swings through the gate without touching a tee, then do it at full speed.",
+    "group": "Driver",
+    "id": "tee-gate-driver",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Make two practice swings at full speed first, then commit. Speed first, then tighten the gate.",
+        "mistake": "Steering the club to miss the tees, so the swing slows down."
+      },
+      {
+        "fix": "Check the gap between the butt of the grip and your thighs: about a hand's width every time.",
+        "mistake": "Standing a different distance from the ball each time."
+      },
+      {
+        "fix": "Leave the gate and check your path: outside-tee contact usually means swinging across the ball.",
+        "mistake": "Only hitting the outside tee and widening the gate to fix it."
+      }
+    ],
+    "moveOnWhen": "You get through the gate 8 times out of 10 at full speed on two separate days.",
+    "name": "Tee Gate",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Leave two ball-widths each side of the head and swing at 50%.",
+        "goal": "8 of 10 through the gate at half speed.",
+        "level": "easier",
+        "name": "Wide gate, half speed"
+      },
+      {
+        "change": "A ball's width each side, building from 70% to full speed.",
+        "goal": "8 of 10 through the gate at full speed.",
+        "level": "standard",
+        "name": "Ball-width gate"
+      },
+      {
+        "change": "Half a ball's width each side, full-speed drives only.",
+        "goal": "7 of 10 through a tight gate at full speed.",
+        "level": "harder",
+        "name": "Tight gate, full speed"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Tee the ball at normal height.",
+      "Push one tee into the ground just beyond the toe of the driver and one just inside the heel, level with the ball, so the clubhead sits between them.",
+      "Leave about a ball's width of space on each side of the clubhead.",
+      "Hit shots at 70% speed without clipping either tee, then build to full speed."
+    ],
+    "summary": "Swing through a gate of tees to find the centre of the face.",
+    "tips": [
+      "Spray foot powder on the face to see the strike pattern.",
+      "Clipping the outside tee usually means an out-to-in path; the inside tee, too far in-to-out or standing too close."
+    ],
+    "why": "Heel and toe strikes cost more distance than almost anything else with the driver. A gate just wider than the head gives instant feedback on where you're delivering it."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Draw a line up the shaft at address. In the downswing the club should come down on or under that line, not above it.",
+      "view": "downTheLine"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.62
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "headcover",
+          "x": 0.58,
+          "y": 0.74
+        },
+        {
+          "pts": [
+            0.42,
+            0.95,
+            0.47,
+            0.62,
+            0.52,
+            0.12
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "headcover",
+          "x": 0.7,
+          "y": 0.86
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Headcover",
+      "Driver"
+    ],
+    "faults": [
+      "slice",
+      "pull",
+      "over-the-top"
+    ],
+    "feel": "The club drops behind you at the start of the downswing and the ball starts on line or slightly right, with a gentle right-to-left curve.",
+    "focus": [
+      "Path"
+    ],
+    "goal": "10 full swings in a row without touching the headcover.",
+    "group": "Driver",
+    "id": "headcover-outside",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Let the trail elbow drop into your side as the downswing starts so the club approaches from the inside naturally.",
+        "mistake": "Avoiding the headcover by pulling the arms in and hitting it off the heel."
+      },
+      {
+        "fix": "Keep turning your chest through impact; the path should be slightly in-to-out, not a big push.",
+        "mistake": "Swinging out to the right with the hands and hooking it."
+      }
+    ],
+    "moveOnWhen": "You miss the headcover on 10 full swings in a row and your slice has turned into a straight shot or small draw.",
+    "name": "Headcover Block",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Put the headcover 6 inches outside the ball and make half swings.",
+        "goal": "10 half swings without touching it.",
+        "level": "easier",
+        "name": "Headcover further out"
+      },
+      {
+        "change": "3 inches beyond the ball and slightly behind, full swings.",
+        "goal": "10 full swings without touching it.",
+        "level": "standard",
+        "name": "3 inches outside"
+      },
+      {
+        "change": "Same set-up, but also try to start the ball right of target and curve it back.",
+        "goal": "7 of 10 that miss the headcover and start right of target.",
+        "level": "harder",
+        "name": "Inside path + draw"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Tee the ball up as normal.",
+      "Place a headcover about 3 inches beyond the ball (on the far side from you) and a few inches behind it.",
+      "Make slow swings first; the clubhead must approach from inside the headcover.",
+      "Build to full swings once you miss it every time."
+    ],
+    "summary": "A headcover outside the ball stops an over-the-top downswing.",
+    "tips": [
+      "Feel the trail elbow drop toward your hip at the start of the downswing.",
+      "Move the headcover closer as you improve."
+    ],
+    "why": "An out-to-in path causes slices and pulls. An obstacle on the outside makes you swing from the inside or hit the headcover."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "metric": "finishBalance",
+          "min": 70
+        },
+        {
+          "max": 20,
+          "metric": "headSway"
+        }
+      ],
+      "mode": "pose",
+      "note": "Each swing passes if you hold a steady finish and keep your head centred.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.4,
+          "y": 0.62
+        },
+        {
+          "t": "tee",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "label",
+          "text": "feet touching",
+          "x": 0.27,
+          "y": 0.36
+        },
+        {
+          "pts": [
+            0.47,
+            0.6,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Driver or 7 iron"
+    ],
+    "faults": [
+      "hook",
+      "shank",
+      "sway",
+      "early-extension",
+      "off-center",
+      "rushed-tempo"
+    ],
+    "feel": "A smooth, centred turn where the club feels light and you could hold the finish pose for as long as you like.",
+    "focus": [
+      "Tempo",
+      "Sequencing"
+    ],
+    "goal": "Hold a balanced finish on 10 straight shots.",
+    "group": "Driver",
+    "id": "feet-together",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Turn your chest back and through; balance comes from rotating around your spine, not stopping.",
+        "mistake": "Swinging with the arms only to stay balanced."
+      },
+      {
+        "fix": "Keep your weight in the middle of your feet at address and let your chest face the target at the finish.",
+        "mistake": "Falling toward the toes in the follow-through."
+      }
+    ],
+    "moveOnWhen": "You can hold a balanced finish on 10 in a row at three-quarter speed.",
+    "name": "Feet Together",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Feet together, half swings with a 7 iron at 50% effort.",
+        "goal": "Hold a balanced finish on 10 half swings.",
+        "level": "easier",
+        "name": "Half swings"
+      },
+      {
+        "change": "Feet together, three-quarter swings at 60% with any club.",
+        "goal": "Hold a balanced finish on 10 straight shots.",
+        "level": "standard",
+        "name": "Three-quarter swings"
+      },
+      {
+        "change": "Driver off a low tee, three-quarter swings, feet touching.",
+        "goal": "Hold the finish for 3 seconds on 8 of 10 drives.",
+        "level": "harder",
+        "name": "Driver, feet together"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Stand with your feet touching, ball in the middle of your stance.",
+      "Make three-quarter swings at about 60% effort.",
+      "Hold your finish for three seconds after every shot.",
+      "Add speed only while you can still hold the finish."
+    ],
+    "summary": "Hit balls with your feet touching to build balance and tempo.",
+    "tips": [
+      "Tee the ball lower than usual at first.",
+      "Great warm-up before a round."
+    ],
+    "why": "If you lurch or sway, you'll fall over. It trains a smooth, centred turn and stops you swinging with the arms alone."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "metric": "leadWeightShift",
+          "min": 25
+        },
+        {
+          "max": 3.6,
+          "metric": "tempoRatio",
+          "min": 2.4
+        }
+      ],
+      "mode": "pose",
+      "note": "Each swing passes if you finish on your lead side with a smooth tempo.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.7
+        },
+        {
+          "t": "tee",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "pts": [
+            0.3,
+            0.55,
+            0.3,
+            0.42
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "step",
+          "x": 0.2,
+          "y": 0.42
+        },
+        {
+          "pts": [
+            0.47,
+            0.6,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Driver or mid-iron"
+    ],
+    "faults": [
+      "hook",
+      "push",
+      "weak-flight",
+      "over-the-top",
+      "rushed-tempo"
+    ],
+    "feel": "A clear pause at the top while the lead foot lands, then the club whips through as the hips turn. Effortless speed.",
+    "focus": [
+      "Sequencing",
+      "Rotation"
+    ],
+    "goal": "Feel the step happen before the club starts down on 10 swings in a row.",
+    "group": "Driver",
+    "id": "step-through",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Say 'back – step – swing'. The lead foot must land before the arms move down.",
+        "mistake": "Stepping and swinging at the same time, so the step does nothing."
+      },
+      {
+        "fix": "Lay an alignment stick on the ground along your toe line and step parallel to it.",
+        "mistake": "Stepping toward the ball instead of toward the target."
+      }
+    ],
+    "moveOnWhen": "The step leads the downswing on 10 of 10 swings with a mid-iron.",
+    "name": "Step Drill",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Rehearse the step with half swings and no ball.",
+        "goal": "10 rehearsals where the foot plants before the arms start down.",
+        "level": "easier",
+        "name": "No ball, half swings"
+      },
+      {
+        "change": "Step and hit balls with a mid-iron.",
+        "goal": "10 swings where the step clearly starts the downswing.",
+        "level": "standard",
+        "name": "Hit balls"
+      },
+      {
+        "change": "Same move with the driver at full speed.",
+        "goal": "8 of 10 drives with the step leading and a balanced finish.",
+        "level": "harder",
+        "name": "Driver step"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Set up with your feet together.",
+      "As you swing back, step your lead foot toward the target to normal width.",
+      "Let the foot plant before the arms start down.",
+      "Swing through to a full finish."
+    ],
+    "summary": "Step toward the target to start the downswing from the ground up.",
+    "tips": [
+      "Start with half swings and no ball.",
+      "The rhythm is 'back-step-swing'."
+    ],
+    "why": "Starting down with the arms costs speed and causes casting. Stepping teaches the lower body to lead."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.8
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.8
+        },
+        {
+          "t": "stick",
+          "x1": 0.3,
+          "x2": 0.3,
+          "y1": 0.05,
+          "y2": 0.35
+        },
+        {
+          "t": "stick",
+          "x1": 0.7,
+          "x2": 0.7,
+          "y1": 0.05,
+          "y2": 0.35
+        },
+        {
+          "r": 0.17,
+          "t": "zone",
+          "x": 0.5,
+          "y": 0.2
+        },
+        {
+          "t": "label",
+          "text": "fairway",
+          "x": 0.5,
+          "y": 0.2
+        },
+        {
+          "pts": [
+            0.47,
+            0.78,
+            0.5,
+            0.25
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Driver",
+      "14 balls"
+    ],
+    "faults": [],
+    "feel": "Calm and committed: one target, one swing, accept the result, next ball.",
+    "focus": [
+      "Pressure game",
+      "Alignment"
+    ],
+    "goal": "Beat your fairway count from last time. 8 of 14 is solid for a mid-handicapper.",
+    "group": "Driver",
+    "id": "fairway-finder",
+    "level": 2,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Step behind the ball, pick a target, take one practice swing: every single ball, as on the course.",
+        "mistake": "Hitting balls back to back without a routine."
+      },
+      {
+        "fix": "Note the miss and keep going. Look at the pattern after 14 balls, not after one.",
+        "mistake": "Changing your swing after each miss."
+      }
+    ],
+    "moveOnWhen": "You hit 9 of 14 in the standard fairway twice in a row.",
+    "name": "Fairway Finder",
+    "place": "Range",
+    "progressions": [
+      {
+        "attempts": 14,
+        "change": "Make the fairway 40 yards wide.",
+        "goal": "8 of 14 in the fairway.",
+        "level": "easier",
+        "name": "Wide fairway"
+      },
+      {
+        "attempts": 14,
+        "change": "Targets 30 yards apart, full routine every ball.",
+        "goal": "8 of 14 in the fairway.",
+        "level": "standard",
+        "name": "30-yard fairway"
+      },
+      {
+        "attempts": 14,
+        "change": "25 yards wide and a new fairway every 3 balls.",
+        "goal": "9 of 14 in a 25-yard fairway.",
+        "level": "harder",
+        "name": "Narrow fairway, changing holes"
+      }
+    ],
+    "scoring": {
+      "attempts": 14,
+      "type": "rate"
+    },
+    "steps": [
+      "Pick two targets on the range about 30 yards apart; they're your fairway edges.",
+      "Go through your full pre-shot routine on every ball.",
+      "Hit 14 drives, one per 'hole'.",
+      "Note each result: fairway, left or right."
+    ],
+    "summary": "Play an imaginary fairway and track your hit rate like a real round.",
+    "tips": [
+      "Change the fairway every 3 balls like a real course.",
+      "Your misses tell you which drill to do next."
+    ],
+    "why": "Range balls without a target build bad habits. Defining a fairway trains your routine and shows your real miss."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Pause just after impact: the clubhead should be exiting between the sticks, not crossing the outer one.",
+      "view": "downTheLine"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.68
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.68
+        },
+        {
+          "t": "stick",
+          "x1": 0.53,
+          "x2": 0.53,
+          "y1": 0.58,
+          "y2": 0.12
+        },
+        {
+          "t": "stick",
+          "x1": 0.43,
+          "x2": 0.43,
+          "y1": 0.58,
+          "y2": 0.12
+        },
+        {
+          "t": "label",
+          "text": "gate",
+          "x": 0.48,
+          "y": 0.08
+        },
+        {
+          "pts": [
+            0.47,
+            0.66,
+            0.48,
+            0.18
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "2 alignment sticks",
+      "7 iron"
+    ],
+    "faults": [
+      "slice",
+      "hook",
+      "pull"
+    ],
+    "feel": "The club exits low and along the target line, and the ball starts where you aimed with very little curve.",
+    "focus": [
+      "Path"
+    ],
+    "goal": "10 shots that exit the gate cleanly with the ball starting on line.",
+    "group": "Irons",
+    "id": "stick-gate",
+    "level": 2,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Look at the back of the ball. The sticks are only feedback after the shot.",
+        "mistake": "Watching the sticks instead of the ball."
+      },
+      {
+        "fix": "Check from behind the ball that the gate points at your target before you start.",
+        "mistake": "Setting the gate up aimed off line."
+      }
+    ],
+    "moveOnWhen": "10 shots in a row exit the 4-inch gate.",
+    "name": "Alignment Stick Gate",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Sticks 6 inches apart, half swings.",
+        "goal": "10 half swings out through the gate.",
+        "level": "easier",
+        "name": "Wide gate, half swings"
+      },
+      {
+        "change": "Sticks 4 inches apart in front of the ball, full swings.",
+        "goal": "10 shots out through the gate, starting on line.",
+        "level": "standard",
+        "name": "4-inch gate"
+      },
+      {
+        "change": "Angle the gate 5° right to train a draw path (or left for a fade).",
+        "goal": "7 of 10 that exit the angled gate and curve back to the target.",
+        "level": "harder",
+        "name": "Angled gate"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Lay one stick on the ground along the target line, just beyond the ball.",
+      "Lay a second stick parallel, about 4 inches inside the first, starting 6 inches in front of the ball.",
+      "Hit balls so the club exits between the sticks.",
+      "Angle the gate slightly right to train a draw path, or left for a fade."
+    ],
+    "summary": "Two sticks in front of the ball create a channel for your path.",
+    "tips": [
+      "Use half swings first.",
+      "Start the gate wider and tighten it as your path improves."
+    ],
+    "why": "Path controls curve. A visible channel shows straight away whether you're swinging left or right of target."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 6,
+          "metric": "headHeightChange"
+        }
+      ],
+      "mode": "review",
+      "note": "Check your head height at impact matches address. Rising up usually means thin shots.",
+      "view": "downTheLine"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.55
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.55
+        },
+        {
+          "h": 0.09,
+          "t": "towel",
+          "w": 0.14,
+          "x": 0.47,
+          "y": 0.8
+        },
+        {
+          "t": "label",
+          "text": "towel",
+          "x": 0.6,
+          "y": 0.8
+        },
+        {
+          "pts": [
+            0.47,
+            0.53,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Towel",
+      "Mid-iron"
+    ],
+    "faults": [
+      "fat",
+      "thin"
+    ],
+    "feel": "Ball first, then a shallow divot in front of it. The strike feels compressed and the ball flies a little lower and further.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "10 clean strikes in a row without brushing the towel.",
+    "group": "Irons",
+    "id": "towel-behind",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Keep your chest over the ball and let your weight move to your lead foot. Miss the towel by moving forward, not up.",
+        "mistake": "Lifting the body up to miss the towel, then thinning it."
+      },
+      {
+        "fix": "Ball just ahead of centre for a mid-iron; fix the pivot rather than the ball position.",
+        "mistake": "Moving the ball back too far to cheat the drill."
+      }
+    ],
+    "moveOnWhen": "10 clean strikes in a row with the towel 4 inches back.",
+    "name": "Towel Behind the Ball",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Towel 8 inches behind the ball, half swings.",
+        "goal": "10 clean strikes without touching the towel.",
+        "level": "easier",
+        "name": "Towel 8 inches back"
+      },
+      {
+        "change": "Towel 4–6 inches behind, half to three-quarter swings.",
+        "goal": "10 clean strikes in a row.",
+        "level": "standard",
+        "name": "Towel 4–6 inches back"
+      },
+      {
+        "change": "Tighter towel and full swings with a 7 iron.",
+        "goal": "8 of 10 full swings without brushing the towel.",
+        "level": "harder",
+        "name": "Towel 3 inches back, full swings"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Fold a towel lengthwise and lay it about 4–6 inches behind the ball.",
+      "Set up normally and make half swings.",
+      "Hit the ball without touching the towel.",
+      "Move it closer to the ball as you improve."
+    ],
+    "summary": "A towel behind the ball punishes hitting the ground first.",
+    "tips": [
+      "Keep your chest over the ball and weight slightly forward.",
+      "If you keep hitting the towel, shift the ball back an inch."
+    ],
+    "why": "Fat shots come from the low point being behind the ball. The towel is instant, painless feedback."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 15,
+          "metric": "headSway"
+        }
+      ],
+      "mode": "review",
+      "note": "Pause at impact: your hands should be ahead of the ball and your head over or just behind it.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "line",
+          "x1": 0.38,
+          "x2": 0.58,
+          "y1": 0.6,
+          "y2": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "label",
+          "text": "divots start here ↑",
+          "x": 0.66,
+          "y": 0.52
+        },
+        {
+          "pts": [
+            0.47,
+            0.75,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Spray paint, chalk or a tee line",
+      "Mid-iron"
+    ],
+    "faults": [
+      "fat",
+      "thin",
+      "weak-flight"
+    ],
+    "feel": "The bottom of the swing moves forward: divots start at the line and point at the target.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "8 of 10 divots starting on or ahead of the line.",
+    "group": "Irons",
+    "id": "line-drill",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Feel about 60% of your weight on the lead foot at impact.",
+        "mistake": "Hanging back on the trail foot."
+      },
+      {
+        "fix": "Lead wrist flat at impact, hands ahead of the clubhead.",
+        "mistake": "Flipping the wrists to help the ball up."
+      }
+    ],
+    "moveOnWhen": "8 of 10 divots start ahead of the line with balls on two different days.",
+    "name": "Low-Point Line",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "No ball: brush the turf ahead of the line.",
+        "goal": "8 of 10 practice divots starting on or ahead of the line.",
+        "level": "easier",
+        "name": "Practice swings only"
+      },
+      {
+        "change": "Balls on the line, divots in front.",
+        "goal": "8 of 10 divots starting on or ahead of the line.",
+        "level": "standard",
+        "name": "Balls on the line"
+      },
+      {
+        "change": "Same test with a 5 iron or hybrid.",
+        "goal": "7 of 10 divots ahead of the line with a long club.",
+        "level": "harder",
+        "name": "Longer clubs"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Draw a line on the turf perpendicular to your target line.",
+      "Without a ball, make swings with divots starting on or just ahead of the line.",
+      "Then place balls on the line and keep the divots in front.",
+      "Check every divot before the next swing."
+    ],
+    "summary": "Take divots in front of a line to move your low point forward.",
+    "tips": [
+      "Lead with the hands: the shaft leans toward the target at impact.",
+      "Works on a mat too: a strip of tape across the mat shows the same thing."
+    ],
+    "why": "Pure iron contact means ball first, then turf. A line shows exactly where your club bottoms out."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Check the toe of the club points up at waist height both going back and through.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "label",
+          "text": "hands apart",
+          "x": 0.3,
+          "y": 0.3
+        },
+        {
+          "pts": [
+            0.42,
+            0.85,
+            0.47,
+            0.6,
+            0.45,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Mid-iron"
+    ],
+    "faults": [
+      "slice"
+    ],
+    "feel": "The trail forearm rolls over the lead forearm after impact and the face squares up on its own.",
+    "focus": [
+      "Face",
+      "Rotation"
+    ],
+    "goal": "Balls starting on line with a slight draw from half swings.",
+    "group": "Irons",
+    "id": "split-hands",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Keep your chest rotating. The forearms rotate because the body turns.",
+        "mistake": "Flipping the hands without the body turning."
+      },
+      {
+        "fix": "Light grip pressure, about 4 out of 10, so the club can release.",
+        "mistake": "Gripping too tight."
+      }
+    ],
+    "moveOnWhen": "Your normal-grip shots draw gently on 8 of 10.",
+    "name": "Split Hands",
+    "place": "Home or range",
+    "progressions": [
+      {
+        "change": "Hands apart, waist-high to waist-high, no ball.",
+        "goal": "10 rehearsals with the toe pointing up at both ends.",
+        "level": "easier",
+        "name": "Waist-high swings"
+      },
+      {
+        "change": "Hit half shots with hands apart.",
+        "goal": "Balls starting on line with a slight draw.",
+        "level": "standard",
+        "name": "Half swings with balls"
+      },
+      {
+        "change": "Alternate: one split-hands, one normal grip.",
+        "goal": "8 of 10 normal-grip shots matching the split-hands flight.",
+        "level": "harder",
+        "name": "Normal grip, same feel"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Grip with your hands about 4 inches apart.",
+      "Make half swings, feeling the trail hand rotate over the lead hand after impact.",
+      "The toe should point up at waist height in the backswing and the follow-through.",
+      "Hit a few balls, then go back to your normal grip and copy the feel."
+    ],
+    "summary": "Separate your hands on the grip to feel the club release properly.",
+    "tips": [
+      "Keep the body turning, don't just flip the hands.",
+      "Great for golfers who slice."
+    ],
+    "why": "It exaggerates how the forearms rotate through impact, curing a held-off face and weak slices."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Freeze at hip height in each pump: the shaft should point near the ball or just outside it.",
+      "view": "downTheLine"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "label",
+          "text": "pump ×2",
+          "x": 0.3,
+          "y": 0.3
+        },
+        {
+          "pts": [
+            0.47,
+            0.6,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Mid-iron"
+    ],
+    "faults": [
+      "slice",
+      "fat",
+      "over-the-top",
+      "casting",
+      "rushed-tempo"
+    ],
+    "feel": "The club drops onto plane behind you in transition, and the downswing feels like it starts from the ground.",
+    "focus": [
+      "Sequencing",
+      "Path"
+    ],
+    "goal": "Solid contact with a slight in-to-out path on 8 of 10 balls.",
+    "group": "Irons",
+    "id": "pump-drill",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Let the hips start each pump; the arms follow.",
+        "mistake": "Pumping with the arms only."
+      },
+      {
+        "fix": "Same rhythm on the third move as on the pumps.",
+        "mistake": "Rushing the final swing."
+      }
+    ],
+    "moveOnWhen": "Solid contact on 8 of 10 with two pumps.",
+    "name": "Pump Drill",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "A single pump, then swing through.",
+        "goal": "8 of 10 solid strikes.",
+        "level": "easier",
+        "name": "One pump"
+      },
+      {
+        "change": "Two pumps to hip height, then swing through.",
+        "goal": "8 of 10 solid strikes with a slight in-to-out path.",
+        "level": "standard",
+        "name": "Two pumps"
+      },
+      {
+        "change": "Two pumps, then full speed with a long iron.",
+        "goal": "7 of 10 solid long irons.",
+        "level": "harder",
+        "name": "Pump into full speed"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Swing to the top.",
+      "Start down until your hands reach hip height, then go back to the top.",
+      "Repeat that 'pump' once more.",
+      "On the third move, swing through and hit the ball."
+    ],
+    "summary": "Rehearse the start of the downswing twice before hitting.",
+    "tips": [
+      "Feel the hips start each pump, not the arms.",
+      "Keep it slow; it's a feel drill."
+    ],
+    "why": "Most faults happen in transition. Pumping makes you feel the club drop onto plane before you commit."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "stick",
+          "x1": 0.36,
+          "x2": 0.36,
+          "y1": 0.95,
+          "y2": 0.2
+        },
+        {
+          "t": "stick",
+          "x1": 0.53,
+          "x2": 0.53,
+          "y1": 0.95,
+          "y2": 0.05
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "flag",
+          "x": 0.53,
+          "y": 0.08
+        },
+        {
+          "t": "label",
+          "text": "feet line",
+          "x": 0.23,
+          "y": 0.9
+        },
+        {
+          "t": "label",
+          "text": "target line",
+          "x": 0.66,
+          "y": 0.9
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "2 alignment sticks"
+    ],
+    "faults": [
+      "slice",
+      "push",
+      "pull"
+    ],
+    "feel": "Everything lines up: feet, knees, hips and shoulders parallel-left of the target, like railway tracks.",
+    "focus": [
+      "Alignment"
+    ],
+    "goal": "Your feet, hips and shoulders all parallel to the target line on every shot.",
+    "group": "Irons",
+    "id": "aim-station",
+    "level": 1,
+    "minutes": 5,
+    "mistakes": [
+      {
+        "fix": "Hold a club across your shoulders: it should point parallel to the foot stick.",
+        "mistake": "Aiming the feet but not the shoulders."
+      },
+      {
+        "fix": "Lay the first stick from behind the ball looking at the target.",
+        "mistake": "Setting the sticks up aimed right."
+      }
+    ],
+    "moveOnWhen": "Your no-sticks set-up is square on 8 of 10 checks.",
+    "name": "Alignment Station",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Use the target-line stick to set the clubface.",
+        "goal": "Face square to the stick on every shot.",
+        "level": "easier",
+        "name": "Face only"
+      },
+      {
+        "change": "Feet, hips and shoulders parallel to the sticks.",
+        "goal": "Body parallel to the target line on every shot.",
+        "level": "standard",
+        "name": "Full station"
+      },
+      {
+        "change": "Set up without sticks, then lay one down to check.",
+        "goal": "Within 2° of square on 8 of 10 set-ups.",
+        "level": "harder",
+        "name": "No sticks check"
+      }
+    ],
+    "scoring": {
+      "type": "done"
+    },
+    "steps": [
+      "Lay one stick pointing at your target, just beyond the ball.",
+      "Lay a second stick parallel to it along your toe line.",
+      "Set the clubface square to the outer stick, then set your feet to the inner one.",
+      "Use this station for every range session."
+    ],
+    "summary": "Two parallel sticks fix where your feet and clubface point.",
+    "tips": [
+      "Step behind the ball to check the sticks point at the target.",
+      "Take a photo from behind to check shoulder alignment."
+    ],
+    "why": "Most amateurs aim right of target without realising. Every practice swing aimed wrong builds compensations."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 15,
+          "metric": "headSway"
+        },
+        {
+          "max": 20,
+          "metric": "hipSlide"
+        }
+      ],
+      "mode": "pose",
+      "note": "Each swing passes if your head and hips stay centred.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "label",
+          "text": "9:00",
+          "x": 0.6,
+          "y": 0.85
+        },
+        {
+          "t": "label",
+          "text": "3:00",
+          "x": 0.6,
+          "y": 0.35
+        },
+        {
+          "pts": [
+            0.47,
+            0.85,
+            0.47,
+            0.35
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "7 or 8 iron"
+    ],
+    "faults": [
+      "slice",
+      "sway"
+    ],
+    "feel": "A compact swing powered by the body, with the clubface square through the whole impact zone.",
+    "focus": [
+      "Strike",
+      "Face"
+    ],
+    "goal": "Ball flights that start on target and fly ~50–60% of your full 7-iron distance.",
+    "group": "Irons",
+    "id": "nine-to-three",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Turn your chest so your back faces the target at 9 o'clock.",
+        "mistake": "Lifting the arms instead of turning."
+      },
+      {
+        "fix": "Make the 3-o'clock finish as long as the 9-o'clock backswing.",
+        "mistake": "Decelerating into the ball."
+      }
+    ],
+    "moveOnWhen": "20 balls in a row start on target from 9-to-3.",
+    "name": "9-to-3 Swings",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Even shorter: hip high to hip high.",
+        "goal": "Solid contact on 10 balls.",
+        "level": "easier",
+        "name": "8-to-4"
+      },
+      {
+        "change": "Lead arm parallel back, trail arm parallel through.",
+        "goal": "Balls start on target and fly about 50–60% of full distance.",
+        "level": "standard",
+        "name": "9-to-3"
+      },
+      {
+        "change": "Same swing with a long club.",
+        "goal": "8 of 10 solid strikes with a hybrid.",
+        "level": "harder",
+        "name": "9-to-3 with a hybrid"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Swing back until the lead arm is parallel to the ground (9 o'clock).",
+      "Swing through to the trail arm parallel (3 o'clock).",
+      "Keep the clubface pointing at the sky (toe up) at both positions.",
+      "Hit 20 balls with this short swing."
+    ],
+    "summary": "Waist-high to waist-high swings: the engine room of the full swing.",
+    "tips": [
+      "Turn the chest; don't lift the arms.",
+      "If the ball curves, check the toe-up positions."
+    ],
+    "why": "Impact happens in this zone. Owning it makes square-face, centred contact automatic."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Your head should stay inside a box around where it starts while the stick turns.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.45,
+          "y": 0.55
+        },
+        {
+          "t": "stick",
+          "x1": 0.38,
+          "x2": 0.52,
+          "y1": 0.32,
+          "y2": 0.78
+        },
+        {
+          "pts": [
+            0.6,
+            0.75,
+            0.7,
+            0.55,
+            0.6,
+            0.35
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "turn",
+          "x": 0.75,
+          "y": 0.55
+        }
+      ],
+      "surface": "mat"
+    },
+    "equipment": [
+      "Alignment stick or club"
+    ],
+    "faults": [
+      "push",
+      "sway"
+    ],
+    "feel": "A coiled feeling in your back muscles at the top, with your head staying over the ball.",
+    "focus": [
+      "Rotation"
+    ],
+    "goal": "20 smooth turns each way while your head stays still.",
+    "group": "Irons",
+    "id": "chest-turn",
+    "level": 1,
+    "minutes": 5,
+    "mistakes": [
+      {
+        "fix": "The stick should point just behind the ball at the top, not at the ground.",
+        "mistake": "Tilting the shoulders instead of turning."
+      },
+      {
+        "fix": "Feel your trail hip turn behind you, not slide away from the target.",
+        "mistake": "Swaying the hips sideways."
+      }
+    ],
+    "moveOnWhen": "20 turns each way in posture with no head movement.",
+    "name": "Stick Across Chest",
+    "place": "Home or range",
+    "progressions": [
+      {
+        "change": "Stick across your chest, standing upright.",
+        "goal": "20 smooth turns each way.",
+        "level": "easier",
+        "name": "Standing tall"
+      },
+      {
+        "change": "Same turn in your golf posture.",
+        "goal": "20 turns each way with your head still.",
+        "level": "standard",
+        "name": "Golf posture"
+      },
+      {
+        "change": "Turns in golf posture with feet together.",
+        "goal": "20 balanced turns each way.",
+        "level": "harder",
+        "name": "Feet together"
+      }
+    ],
+    "scoring": {
+      "type": "done"
+    },
+    "steps": [
+      "Hold a stick across your chest with arms crossed, in golf posture.",
+      "Turn back until the stick points at a spot just behind the ball.",
+      "Turn through until it points well past the target.",
+      "Keep your spine angle constant: the stick tilts but your head stays level."
+    ],
+    "summary": "Rotate with a stick across your shoulders to learn a full turn.",
+    "tips": [
+      "Do this daily at home.",
+      "Check in a mirror or window reflection."
+    ],
+    "why": "A good turn creates speed and keeps the swing on plane. The stick shows whether you're turning or tilting."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 5,
+          "metric": "earlyExtension"
+        },
+        {
+          "max": 8,
+          "metric": "spineAngleChange"
+        }
+      ],
+      "mode": "pose",
+      "note": "Each swing passes if your hips stay back and your posture holds.",
+      "view": "downTheLine"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "chair",
+          "x": 0.15,
+          "y": 0.6
+        },
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "label",
+          "text": "chair",
+          "x": 0.15,
+          "y": 0.32
+        },
+        {
+          "pts": [
+            0.47,
+            0.6,
+            0.47,
+            0.15
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "mat"
+    },
+    "equipment": [
+      "Chair",
+      "Club"
+    ],
+    "faults": [
+      "hook",
+      "thin",
+      "shank",
+      "early-extension"
+    ],
+    "feel": "Your backside stays back through impact, giving the arms room to swing down in front of you.",
+    "focus": [
+      "Rotation",
+      "Strike"
+    ],
+    "goal": "10 swings where you stay in contact with the chair the whole time.",
+    "group": "Irons",
+    "id": "chair-drill",
+    "level": 2,
+    "minutes": 5,
+    "mistakes": [
+      {
+        "fix": "Trail cheek back on the backswing, lead cheek back on the downswing.",
+        "mistake": "Sliding the hips into the chair instead of turning."
+      },
+      {
+        "fix": "Keep your knees flexed and chest down; the hips turn, they don't lift.",
+        "mistake": "Standing up to keep contact."
+      }
+    ],
+    "moveOnWhen": "10 half swings in a row with continuous chair contact.",
+    "name": "Chair Bum Drill",
+    "place": "Home or range",
+    "progressions": [
+      {
+        "change": "Chair touching, slow swings with no club.",
+        "goal": "10 rehearsals staying on the chair.",
+        "level": "easier",
+        "name": "Slow rehearsals"
+      },
+      {
+        "change": "Half swings with a club, chair touching.",
+        "goal": "10 swings staying in contact with the chair.",
+        "level": "standard",
+        "name": "With a club"
+      },
+      {
+        "change": "On the range, an alignment stick in the ground behind you, full swings.",
+        "goal": "8 of 10 full swings without losing contact.",
+        "level": "harder",
+        "name": "Full swings with a stick"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Set up with a chair just touching your backside.",
+      "Swing back: the trail cheek should stay on the chair.",
+      "Swing through: the lead cheek moves to touch the chair.",
+      "Make slow rehearsals, then hit balls with the same feel."
+    ],
+    "summary": "Keep your backside touching a chair to stop early extension.",
+    "tips": [
+      "A golf bag or alignment stick in the ground works on the range.",
+      "Feel the hips turn, not slide."
+    ],
+    "why": "Standing up through impact (early extension) causes thin shots, blocks and hooks."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 15,
+          "metric": "headSway"
+        }
+      ],
+      "mode": "review",
+      "note": "Pause at impact: the shaft should lean toward the target.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.65
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.65
+        },
+        {
+          "t": "tee",
+          "x": 0.47,
+          "y": 0.5
+        },
+        {
+          "t": "label",
+          "text": "tee",
+          "x": 0.55,
+          "y": 0.48
+        },
+        {
+          "pts": [
+            0.47,
+            0.63,
+            0.47,
+            0.12
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Tee",
+      "Mid-iron"
+    ],
+    "faults": [
+      "fat",
+      "thin",
+      "weak-flight",
+      "casting"
+    ],
+    "feel": "A descending blow that squeezes the ball against the turf, then keeps travelling to the tee.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "Ball first, tee out, on 8 of 10 swings.",
+    "group": "Irons",
+    "id": "tee-ahead",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Hands ahead of the clubhead at impact, shaft leaning toward the target.",
+        "mistake": "Scooping at the ball."
+      },
+      {
+        "fix": "Keep turning through; the divot should be shallow, not deep.",
+        "mistake": "Swinging down too steeply and digging."
+      }
+    ],
+    "moveOnWhen": "8 of 10 with the standard set-up on two days.",
+    "name": "Tee Ahead of the Ball",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Tee further ahead, half swings.",
+        "goal": "Ball first, tee out on 8 of 10.",
+        "level": "easier",
+        "name": "Tee 4 inches ahead"
+      },
+      {
+        "change": "Standard set-up, three-quarter swings.",
+        "goal": "Ball first, tee out on 8 of 10.",
+        "level": "standard",
+        "name": "Tee 2–3 inches ahead"
+      },
+      {
+        "change": "A second tee 1 inch further ahead; clip both.",
+        "goal": "Both tees out on 7 of 10.",
+        "level": "harder",
+        "name": "Two tees"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Push a tee into the ground so only its head shows, 2–3 inches in front of the ball.",
+      "Hit the ball and keep swinging down to knock the tee out.",
+      "Check that the ball came first and the tee second.",
+      "Repeat until the tee comes out every time."
+    ],
+    "summary": "Hit the ball, then clip a tee pressed into the turf in front of it.",
+    "tips": [
+      "Hands ahead of the clubhead at impact.",
+      "Pair with the towel drill for a full strike session."
+    ],
+    "why": "It trains a descending strike with the shaft leaning forward, which compresses the ball."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.85
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.85
+        },
+        {
+          "t": "flag",
+          "x": 0.5,
+          "y": 0.12
+        },
+        {
+          "pts": [
+            0.47,
+            0.83,
+            0.36,
+            0.45,
+            0.48,
+            0.16
+          ],
+          "t": "path"
+        },
+        {
+          "pts": [
+            0.47,
+            0.83,
+            0.62,
+            0.45,
+            0.52,
+            0.16
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "fade",
+          "x": 0.28,
+          "y": 0.45
+        },
+        {
+          "t": "label",
+          "text": "draw",
+          "x": 0.72,
+          "y": 0.45
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "7 iron",
+      "9 balls"
+    ],
+    "faults": [
+      "slice"
+    ],
+    "feel": "Like a craftsman: you decide the shape before you swing and it comes out close to the picture.",
+    "focus": [
+      "Trajectory",
+      "Face"
+    ],
+    "goal": "Hit all 9 shapes in one round of 9 balls. Track how many you pull off.",
+    "group": "Irons",
+    "id": "nine-shot",
+    "level": 3,
+    "minutes": 20,
+    "mistakes": [
+      {
+        "fix": "One change per shot: ball position for height; face and path for curve.",
+        "mistake": "Changing too many things at once."
+      },
+      {
+        "fix": "Aim the face where you want the ball to start and swing along the path you want.",
+        "mistake": "Trying to curve it with the hands only."
+      }
+    ],
+    "moveOnWhen": "You pull off 7 of 9 shapes twice.",
+    "name": "Nine-Shot Drill",
+    "place": "Range",
+    "progressions": [
+      {
+        "attempts": 3,
+        "change": "Just low, mid and high straight shots.",
+        "goal": "Hit all three heights.",
+        "level": "easier",
+        "name": "Three shots"
+      },
+      {
+        "attempts": 9,
+        "change": "Low/mid/high draws, straights and fades.",
+        "goal": "Hit all 9 shapes in one set of 9 balls.",
+        "level": "standard",
+        "name": "Nine shots"
+      },
+      {
+        "attempts": 9,
+        "change": "A partner (or random picker) calls the shape for each ball.",
+        "goal": "7 of 9 called shapes.",
+        "level": "harder",
+        "name": "Called shots"
+      }
+    ],
+    "scoring": {
+      "attempts": 9,
+      "type": "rate"
+    },
+    "steps": [
+      "Low draw, low straight, low fade.",
+      "Mid draw, mid straight, mid fade.",
+      "High draw, high straight, high fade.",
+      "Change only one thing per shot: ball position for height, face and path for curve."
+    ],
+    "summary": "Hit low, mid and high draws, straights and fades.",
+    "tips": [
+      "Low: ball back, shorter finish. High: ball forward, full finish.",
+      "This is Tiger Woods' famous practice game."
+    ],
+    "why": "Controlling curve and height means you understand face and path, which makes your stock shot reliable."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Draw lines at 7:30, 9:00 and 10:30 on the frame and check your lead arm stops at each one.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.9
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.9
+        },
+        {
+          "r": 0.05,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "r": 0.06,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.42
+        },
+        {
+          "r": 0.07,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.18
+        },
+        {
+          "t": "label",
+          "text": "7:30",
+          "x": 0.62,
+          "y": 0.62
+        },
+        {
+          "t": "label",
+          "text": "9:00",
+          "x": 0.62,
+          "y": 0.42
+        },
+        {
+          "t": "label",
+          "text": "10:30",
+          "x": 0.62,
+          "y": 0.18
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Your wedges",
+      "Rangefinder"
+    ],
+    "faults": [
+      "wedge-distance"
+    ],
+    "feel": "Three repeatable 'gears' for every wedge that you can call on without thinking.",
+    "focus": [
+      "Distance control"
+    ],
+    "goal": "A full distance chart: 3 lengths × each wedge.",
+    "group": "Wedges",
+    "id": "wedge-clock",
+    "level": 2,
+    "minutes": 20,
+    "mistakes": [
+      {
+        "fix": "Same smooth tempo for every length. Only the backswing length changes.",
+        "mistake": "Changing speed instead of length."
+      },
+      {
+        "fix": "Match the finish to the backswing: 7:30 back, 4:30 through.",
+        "mistake": "Short follow-through on short shots."
+      }
+    ],
+    "moveOnWhen": "Your chart numbers stay within 5 yards when you test them a week later.",
+    "name": "Wedge Clock",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Just 7:30 and 9:00 with your sand wedge.",
+        "goal": "Average carry for both lengths.",
+        "level": "easier",
+        "name": "One wedge, two lengths"
+      },
+      {
+        "change": "7:30, 9:00 and 10:30 with each wedge.",
+        "goal": "A full chart: 3 lengths × each wedge.",
+        "level": "standard",
+        "name": "Three lengths, every wedge"
+      },
+      {
+        "change": "Pick random numbers from your chart and hit them.",
+        "goal": "8 of 10 within 5 yards of the chart number.",
+        "level": "harder",
+        "name": "Chart test"
+      }
+    ],
+    "scoring": {
+      "type": "done"
+    },
+    "steps": [
+      "Picture your lead arm as a clock hand: 7:30, 9:00 and 10:30 backswings.",
+      "With each wedge, hit 5 balls at each length with the same tempo.",
+      "Measure the average carry of each.",
+      "Write the chart down (or put it in Notes) and keep it in your bag."
+    ],
+    "summary": "Three backswing lengths per wedge give you a distance chart.",
+    "tips": [
+      "Keep the follow-through matching the backswing.",
+      "Tempo stays the same; only length changes."
+    ],
+    "why": "Most scoring shots are partial wedges. A repeatable system beats guessing feel."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.92
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.92
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.72
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.58
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.44
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.3
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.16
+        },
+        {
+          "t": "label",
+          "text": "30",
+          "x": 0.56,
+          "y": 0.72
+        },
+        {
+          "t": "label",
+          "text": "40",
+          "x": 0.56,
+          "y": 0.58
+        },
+        {
+          "t": "label",
+          "text": "50",
+          "x": 0.56,
+          "y": 0.44
+        },
+        {
+          "t": "label",
+          "text": "60",
+          "x": 0.56,
+          "y": 0.3
+        },
+        {
+          "t": "label",
+          "text": "70+",
+          "x": 0.57,
+          "y": 0.16
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Wedge",
+      "10 balls"
+    ],
+    "faults": [
+      "wedge-distance"
+    ],
+    "feel": "Fine control: you can add five yards on demand just by lengthening the swing a touch.",
+    "focus": [
+      "Distance control",
+      "Pressure game"
+    ],
+    "goal": "Climb from 30 yards to full distance without a reset.",
+    "group": "Wedges",
+    "id": "wedge-ladder",
+    "level": 2,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Make the first few steps small; you have plenty of rungs to climb.",
+        "mistake": "Big jumps early, then running out of room."
+      },
+      {
+        "fix": "Lengthen the backswing; don't hit harder.",
+        "mistake": "Losing tempo on the longer shots."
+      }
+    ],
+    "moveOnWhen": "You climb up and back down without a reset.",
+    "name": "Wedge Ladder",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Each ball 10–15 yards further than the last.",
+        "goal": "Climb from 30 yards to full distance.",
+        "level": "easier",
+        "name": "Big steps"
+      },
+      {
+        "change": "Each ball further but no more than 10 yards further.",
+        "goal": "Climb from 30 yards to full without a reset.",
+        "level": "standard",
+        "name": "Climb without a reset"
+      },
+      {
+        "change": "Climb up, then come back down the ladder.",
+        "goal": "Up and down without a reset.",
+        "level": "harder",
+        "name": "Up and back down"
+      }
+    ],
+    "scoring": {
+      "higherIsBetter": true,
+      "type": "score",
+      "unit": "shots before a reset"
+    },
+    "steps": [
+      "Hit the first ball to 30 yards.",
+      "Each next shot must land further than the previous one but no more than 10 yards further.",
+      "Keep climbing until you reach full wedge distance.",
+      "If a shot comes up short of the last one or jumps too far, start again."
+    ],
+    "summary": "Hit each ball a little further than the last, without going long.",
+    "tips": [
+      "Also run it in reverse, coming down.",
+      "Works on a sim using carry numbers."
+    ],
+    "why": "Adjusting distance every shot, rather than repeating one, is how the course tests you."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.88
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.88
+        },
+        {
+          "h": 0.09,
+          "t": "towel",
+          "w": 0.14,
+          "x": 0.47,
+          "y": 0.45
+        },
+        {
+          "t": "flag",
+          "x": 0.5,
+          "y": 0.12
+        },
+        {
+          "pts": [
+            0.47,
+            0.86,
+            0.47,
+            0.5
+          ],
+          "t": "path"
+        },
+        {
+          "pts": [
+            0.47,
+            0.45,
+            0.5,
+            0.17
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "land here",
+          "x": 0.65,
+          "y": 0.45
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "Towel",
+      "Wedge"
+    ],
+    "faults": [
+      "wedge-distance"
+    ],
+    "feel": "You see the landing spot, not the hole, and the ball releases toward the flag predictably.",
+    "focus": [
+      "Distance control",
+      "Trajectory"
+    ],
+    "goal": "4 of 10 landing on the towel; most of the rest within a club length of it.",
+    "group": "Wedges",
+    "id": "landing-towel",
+    "level": 1,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Your only target is the landing spot. The roll takes care of itself.",
+        "mistake": "Aiming at the flag, not the towel."
+      },
+      {
+        "fix": "Pick a swing length and accelerate through; shorter swing, not slower swing.",
+        "mistake": "Decelerating to control distance."
+      }
+    ],
+    "moveOnWhen": "4 of 10 on the towel at three different distances.",
+    "name": "Landing Towel",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "Use two towels side by side, 15 yards away.",
+        "goal": "5 of 10 land on the towels.",
+        "level": "easier",
+        "name": "Big target"
+      },
+      {
+        "change": "One towel, moved every 10 balls (15–25 yards).",
+        "goal": "4 of 10 land on the towel.",
+        "level": "standard",
+        "name": "One towel, changing distance"
+      },
+      {
+        "change": "Alternate a low and a high pitch to the same towel.",
+        "goal": "3 of 5 of each trajectory land on it.",
+        "level": "harder",
+        "name": "Two trajectories"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Lay a towel 15–25 yards away.",
+      "Hit pitches trying to land them on the towel.",
+      "Watch where each one finishes relative to the hole behind it.",
+      "Move the towel to a new distance every 10 balls."
+    ],
+    "summary": "Pitch onto a towel to train landing spots, not targets.",
+    "tips": [
+      "Lay a second towel to practise two trajectories.",
+      "Learn your carry-to-roll ratio for each wedge."
+    ],
+    "why": "Good pitchers pick a landing spot and let the ball release. The towel makes that spot real."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Pause after impact: there should be daylight between the stick and your lead hip.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.6
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.6
+        },
+        {
+          "t": "stick",
+          "x1": 0.42,
+          "x2": 0.32,
+          "y1": 0.62,
+          "y2": 0.4
+        },
+        {
+          "t": "label",
+          "text": "stick clears lead hip",
+          "x": 0.33,
+          "y": 0.25
+        },
+        {
+          "pts": [
+            0.47,
+            0.58,
+            0.47,
+            0.15
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Alignment stick",
+      "Wedge"
+    ],
+    "faults": [
+      "fat",
+      "weak-flight",
+      "casting",
+      "wedge-distance"
+    ],
+    "feel": "Hands and clubhead move together through impact, with the lead wrist flat and the chest turning.",
+    "focus": [
+      "Strike",
+      "Face"
+    ],
+    "goal": "10 half swings without the stick touching your body.",
+    "group": "Wedges",
+    "id": "extended-shaft",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Keep turning your chest; when the body turns, the stick clears on its own.",
+        "mistake": "Stopping the body to avoid the stick."
+      },
+      {
+        "fix": "Grip the stick against the club with both hands.",
+        "mistake": "Holding the stick too loosely, so it slips."
+      }
+    ],
+    "moveOnWhen": "10 half pitches in a row with no contact.",
+    "name": "Extended Shaft",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Half swings with the stick, no ball.",
+        "goal": "10 swings without the stick touching your side.",
+        "level": "easier",
+        "name": "No ball"
+      },
+      {
+        "change": "Hit 30–40 yard pitches with the stick.",
+        "goal": "10 pitches without the stick touching your side.",
+        "level": "standard",
+        "name": "Half pitches"
+      },
+      {
+        "change": "Three-quarter swings with the stick.",
+        "goal": "8 of 10 without contact.",
+        "level": "harder",
+        "name": "Three-quarter wedges"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Hold an alignment stick alongside the grip so it extends up past your lead hip.",
+      "Make half swings with a wedge.",
+      "Through impact, the stick should stay clear of your lead side.",
+      "Keep the chest turning so the hands and club move together."
+    ],
+    "summary": "A stick taped to the grip stops your wrists flipping at impact.",
+    "tips": [
+      "Grip the stick against the club with both hands.",
+      "Do it without a ball first."
+    ],
+    "why": "Flipping adds loft and causes thin or fat pitches. If the stick hits your side, you flipped."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.92
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.92
+        },
+        {
+          "t": "flag",
+          "x": 0.25,
+          "y": 0.55
+        },
+        {
+          "t": "flag",
+          "x": 0.62,
+          "y": 0.35
+        },
+        {
+          "t": "flag",
+          "x": 0.4,
+          "y": 0.15
+        },
+        {
+          "t": "flag",
+          "x": 0.8,
+          "y": 0.6
+        },
+        {
+          "t": "label",
+          "text": "?",
+          "x": 0.5,
+          "y": 0.55
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Wedges",
+      "Rangefinder or partner"
+    ],
+    "faults": [
+      "wedge-distance"
+    ],
+    "feel": "Each shot is a fresh decision, like on the course, and your chart makes it simple.",
+    "focus": [
+      "Distance control",
+      "Pressure game"
+    ],
+    "goal": "Score 6 or more points out of 10 balls.",
+    "group": "Wedges",
+    "id": "random-distances",
+    "level": 3,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Full routine every time; random practice only works if each shot is a real decision.",
+        "mistake": "Skipping the routine on each ball."
+      },
+      {
+        "fix": "Use your wedge clock chart to pick the swing for each number.",
+        "mistake": "Guessing the swing."
+      }
+    ],
+    "moveOnWhen": "You score 6 or more twice in a row.",
+    "name": "Random Distances",
+    "place": "Range",
+    "progressions": [
+      {
+        "attempts": 10,
+        "change": "Three targets between 40 and 80 yards.",
+        "goal": "Score 6 of 10.",
+        "level": "easier",
+        "name": "Three targets"
+      },
+      {
+        "attempts": 10,
+        "change": "Five targets 40–100 yards in random order.",
+        "goal": "Score 6 of 10 (within 15 ft = 1 point).",
+        "level": "standard",
+        "name": "Five random targets"
+      },
+      {
+        "attempts": 10,
+        "change": "Only within 10 ft scores.",
+        "goal": "Score 5 of 10.",
+        "level": "harder",
+        "name": "Tighter scoring"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Choose 5 targets between 40 and 100 yards.",
+      "Hit to them in a random order (or have a partner call them).",
+      "Do your full routine every shot.",
+      "Score each: within 15 feet = 1 point."
+    ],
+    "summary": "Never hit the same distance twice in a row.",
+    "tips": [
+      "Use your wedge clock chart to choose the swing.",
+      "Track the score over time."
+    ],
+    "why": "Random practice transfers to the course far better than block practice."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Compare finish heights between the low, mid and high shots.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.85
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.85
+        },
+        {
+          "t": "flag",
+          "x": 0.47,
+          "y": 0.12
+        },
+        {
+          "pts": [
+            0.47,
+            0.83,
+            0.47,
+            0.16
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "same line, 3 heights",
+          "x": 0.68,
+          "y": 0.5
+        },
+        {
+          "t": "label",
+          "text": "low · mid · high",
+          "x": 0.68,
+          "y": 0.6
+        }
+      ],
+      "surface": "grass"
+    },
+    "equipment": [
+      "Gap or pitching wedge"
+    ],
+    "faults": [
+      "weak-flight"
+    ],
+    "feel": "The finish height matches the flight you pictured.",
+    "focus": [
+      "Trajectory"
+    ],
+    "goal": "Three visibly different heights finishing near the same spot.",
+    "group": "Wedges",
+    "id": "trajectory-ladder",
+    "level": 3,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Move the ball forward and finish high; keep the wrists quiet through impact.",
+        "mistake": "Flipping the wrists for the high shot."
+      },
+      {
+        "fix": "Low shot = short, low finish. High shot = tall, full finish.",
+        "mistake": "Changing ball position without changing the finish."
+      }
+    ],
+    "moveOnWhen": "Three distinct heights land within 15 feet of each other.",
+    "name": "Trajectory Ladder",
+    "place": "Range",
+    "progressions": [
+      {
+        "change": "Just two heights to one target.",
+        "goal": "Two clearly different heights.",
+        "level": "easier",
+        "name": "Low and high"
+      },
+      {
+        "change": "Three heights to the same 60-yard target.",
+        "goal": "Three heights finishing near the same spot.",
+        "level": "standard",
+        "name": "Low, mid, high"
+      },
+      {
+        "change": "Have heights called at random.",
+        "goal": "8 of 10 called heights.",
+        "level": "harder",
+        "name": "Called heights"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Pick a target 60 yards away.",
+      "Low: ball back, hands ahead, short finish.",
+      "Mid: normal setup.",
+      "High: ball forward, more lean back, full finish. Alternate the three."
+    ],
+    "summary": "Same distance, three heights: low, mid and high.",
+    "tips": [
+      "Change the finish height to match the flight you want.",
+      "Use a club with more loft for the high shot if needed."
+    ],
+    "why": "Wind and pin positions need different heights. Controlling launch also sharpens strike."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.85
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.85
+        },
+        {
+          "r": 0.06,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.5
+        },
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.12
+        },
+        {
+          "pts": [
+            0.47,
+            0.83,
+            0.47,
+            0.52
+          ],
+          "t": "path"
+        },
+        {
+          "pts": [
+            0.47,
+            0.48,
+            0.5,
+            0.15
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "Hula hoop, towel or tees",
+      "Wedge"
+    ],
+    "faults": [
+      "bladed-chips"
+    ],
+    "feel": "You pick a spot, land it there, and watch it roll to the hole like a putt.",
+    "focus": [
+      "Distance control"
+    ],
+    "goal": "6 of 10 landing in the circle.",
+    "group": "Chipping",
+    "id": "hoop-landing",
+    "level": 1,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Look at the landing spot during your practice strokes, then at the ball.",
+        "mistake": "Watching the hole during the stroke."
+      },
+      {
+        "fix": "Pick the least-lofted club that still lands on the green.",
+        "mistake": "Using too much loft."
+      }
+    ],
+    "moveOnWhen": "6 of 10 in the circle from three different spots.",
+    "name": "Landing Circle",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "A 4-foot circle, pitching wedge only.",
+        "goal": "6 of 10 land in the circle.",
+        "level": "easier",
+        "name": "Big circle, one club"
+      },
+      {
+        "change": "3-foot circle a third of the way to the hole.",
+        "goal": "6 of 10 land in the circle.",
+        "level": "standard",
+        "name": "3-foot circle"
+      },
+      {
+        "change": "Move the circle each time and choose the club.",
+        "goal": "5 of 10 land in the circle.",
+        "level": "harder",
+        "name": "Moving circle, three clubs"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Put a hoop (or make a 3-foot circle of tees) on the green, about a third of the way to the hole.",
+      "Chip balls to land inside the circle.",
+      "Note how far each rolls out.",
+      "Move the circle and switch clubs to learn different roll-outs."
+    ],
+    "summary": "Land chips inside a circle and let them roll to the hole.",
+    "tips": [
+      "Pick the least-lofted club that still lands on the green.",
+      "Short side? Use the circle closer to the edge."
+    ],
+    "why": "Chipping is about where the ball lands. A defined circle makes that the target."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.88
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.88
+        },
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.1
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.48,
+          "y": 0.58
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.49,
+          "y": 0.4
+        },
+        {
+          "r": 0.03,
+          "t": "zone",
+          "x": 0.495,
+          "y": 0.24
+        },
+        {
+          "pts": [
+            0.47,
+            0.86,
+            0.48,
+            0.55,
+            0.5,
+            0.13
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "8i lands",
+          "x": 0.6,
+          "y": 0.58
+        },
+        {
+          "t": "label",
+          "text": "PW lands",
+          "x": 0.61,
+          "y": 0.4
+        },
+        {
+          "t": "label",
+          "text": "SW lands",
+          "x": 0.62,
+          "y": 0.24
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "8 iron, pitching wedge, sand wedge"
+    ],
+    "faults": [
+      "bladed-chips"
+    ],
+    "feel": "Club choice becomes the main decision, and the stroke stays the same.",
+    "focus": [
+      "Distance control",
+      "Trajectory"
+    ],
+    "goal": "Know your roll-out for each club well enough to pick one on the course without thinking.",
+    "group": "Chipping",
+    "id": "three-club",
+    "level": 2,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Same putting-style stroke; let the club's loft do the work.",
+        "mistake": "Changing the stroke for each club."
+      },
+      {
+        "fix": "Ball back of centre, weight on the lead foot.",
+        "mistake": "Ball too far forward."
+      }
+    ],
+    "moveOnWhen": "You can pick the right club without thinking on 8 of 10 chips.",
+    "name": "Three-Club Chip",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "Just pitching wedge and 8 iron.",
+        "goal": "Know the roll-out of both.",
+        "level": "easier",
+        "name": "Two clubs"
+      },
+      {
+        "change": "8 iron, PW, SW from one spot.",
+        "goal": "Know each club's carry-to-roll ratio.",
+        "level": "standard",
+        "name": "Three clubs"
+      },
+      {
+        "change": "From a new spot, pick one club and hit to the hole.",
+        "goal": "6 of 10 within 3 feet.",
+        "level": "harder",
+        "name": "Pick and hit"
+      }
+    ],
+    "scoring": {
+      "type": "done"
+    },
+    "steps": [
+      "From one spot off the green, chip 5 balls each with an 8 iron, PW and SW.",
+      "Use the same short, putting-like stroke each time.",
+      "Watch where each club lands and how far it rolls.",
+      "Note the ratios (roughly 1:4, 1:2, 1:1)."
+    ],
+    "summary": "Same stroke, three clubs: learn how much each one rolls.",
+    "tips": [
+      "Ball back in the stance, weight forward.",
+      "Firm wrists; rock the shoulders."
+    ],
+    "why": "Choosing the right club often matters more than technique. Know each club's carry/roll ratio."
+  },
+  {
+    "camera": {
+      "checks": [
+        {
+          "max": 10,
+          "metric": "headSway"
+        }
+      ],
+      "mode": "review",
+      "note": "Check your weight stays forward and your head stays still through the chip.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.8
+        },
+        {
+          "t": "line",
+          "x1": 0.38,
+          "x2": 0.56,
+          "y1": 0.82,
+          "y2": 0.82
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.78
+        },
+        {
+          "t": "label",
+          "text": "brush ahead",
+          "x": 0.67,
+          "y": 0.74
+        },
+        {
+          "pts": [
+            0.47,
+            0.76,
+            0.48,
+            0.2
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "Tee or chalk line",
+      "Wedge"
+    ],
+    "faults": [
+      "chunked-chips",
+      "bladed-chips"
+    ],
+    "feel": "A soft 'brush' sound, not a thud, and the ball pops off with a little check.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "10 brushes on the target side of the line, then 10 crisp chips.",
+    "group": "Chipping",
+    "id": "brush-drill",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Start with 60–70% on the lead foot and keep it there.",
+        "mistake": "Weight drifting back to the trail foot."
+      },
+      {
+        "fix": "Shaft leans slightly forward; the loft gets it airborne.",
+        "mistake": "Scooping to lift the ball."
+      }
+    ],
+    "moveOnWhen": "10 crisp chips in a row from a normal lie.",
+    "name": "Brush the Line",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "No ball: brush the grass ahead of the line.",
+        "goal": "10 brushes ahead of the line.",
+        "level": "easier",
+        "name": "Brush only"
+      },
+      {
+        "change": "Ball just ahead of the line.",
+        "goal": "10 crisp chips in a row.",
+        "level": "standard",
+        "name": "Brush then chip"
+      },
+      {
+        "change": "Same drill from a bare or tight lie.",
+        "goal": "8 of 10 crisp chips from a tight lie.",
+        "level": "harder",
+        "name": "Tight lie"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Lay a tee or draw a line on the fringe.",
+      "Without a ball, brush the grass on the target side of the line.",
+      "Place a ball just ahead of the line and repeat the brush.",
+      "Keep weight on your lead foot throughout."
+    ],
+    "summary": "Brush the grass just in front of a line to fix chunked chips.",
+    "tips": [
+      "Lean the shaft slightly forward.",
+      "Hear the 'brush', not a 'thud'."
+    ],
+    "why": "Chunked chips come from bottoming out behind the ball. Brushing ahead of a line builds a forward low point."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Pause at impact: the lead wrist should be flat, not cupped.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.8
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.8
+        },
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "t": "label",
+          "text": "lead hand only",
+          "x": 0.28,
+          "y": 0.5
+        },
+        {
+          "pts": [
+            0.47,
+            0.78,
+            0.5,
+            0.18
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "Wedge"
+    ],
+    "faults": [
+      "chunked-chips"
+    ],
+    "feel": "The lead arm and club move as one piece and the trail hand just comes along for the ride.",
+    "focus": [
+      "Strike",
+      "Face"
+    ],
+    "goal": "Solid contact with consistent roll-out from 10 lead-hand chips.",
+    "group": "Chipping",
+    "id": "lead-hand-chip",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Brace the lead arm against your chest and keep the wrist flat.",
+        "mistake": "Breaking the lead wrist at impact."
+      },
+      {
+        "fix": "Knee to knee is enough for 10 yards.",
+        "mistake": "Making the stroke too long."
+      }
+    ],
+    "moveOnWhen": "Normal chips feel the same as lead-hand chips on 8 of 10.",
+    "name": "Lead Hand Chips",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "Lead hand only, 5-yard chips.",
+        "goal": "Solid contact on 10.",
+        "level": "easier",
+        "name": "Very short chips"
+      },
+      {
+        "change": "Lead hand only, then add the trail hand lightly.",
+        "goal": "Solid contact with consistent roll on 10.",
+        "level": "standard",
+        "name": "10-yard chips"
+      },
+      {
+        "change": "Alternate lead-hand-only and normal chips.",
+        "goal": "8 of 10 normal chips match the lead-hand feel.",
+        "level": "harder",
+        "name": "Alternate"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Grip down and hold the club in your lead hand only.",
+      "Hit short chips, keeping the wrist flat through impact.",
+      "After 10, add the trail hand back lightly.",
+      "Copy the lead-hand feel."
+    ],
+    "summary": "Chip with only your lead hand to stop the trail hand flipping.",
+    "tips": [
+      "Small stroke, about knee to knee.",
+      "Brace the lead arm against your chest."
+    ],
+    "why": "The trail hand takes over in nervous chipping. Lead hand only teaches the club to lead."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Watch that your arms stay in front of your chest through the stroke.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.8
+        },
+        {
+          "t": "headcover",
+          "x": 0.37,
+          "y": 0.68
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.8
+        },
+        {
+          "t": "label",
+          "text": "under arm",
+          "x": 0.27,
+          "y": 0.52
+        },
+        {
+          "pts": [
+            0.47,
+            0.78,
+            0.5,
+            0.2
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "Headcover or glove",
+      "Wedge"
+    ],
+    "faults": [
+      "shank",
+      "chunked-chips"
+    ],
+    "feel": "Club and chest finish together, pointing at the target.",
+    "focus": [
+      "Sequencing"
+    ],
+    "goal": "10 chips with the headcover still in place.",
+    "group": "Chipping",
+    "id": "arm-connection",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Turn your chest; the arms stay connected because the body moves them.",
+        "mistake": "Swinging the arms away from the body."
+      },
+      {
+        "fix": "Just enough pressure to hold it.",
+        "mistake": "Squeezing so hard the stroke gets stiff."
+      }
+    ],
+    "moveOnWhen": "10 short pitches in a row with the headcover still in place.",
+    "name": "Headcover Under the Arm",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "Headcover under the lead arm, 5-yard chips.",
+        "goal": "10 chips with it still in place.",
+        "level": "easier",
+        "name": "Short chips"
+      },
+      {
+        "change": "10–20 yard shots with the headcover.",
+        "goal": "10 shots with it still in place.",
+        "level": "standard",
+        "name": "Chips and short pitches"
+      },
+      {
+        "change": "A headcover under each armpit.",
+        "goal": "8 of 10 with both still in place.",
+        "level": "harder",
+        "name": "Both arms"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Tuck a headcover under your lead armpit.",
+      "Chip balls while keeping it there.",
+      "Turn your chest to move the club; don't use your hands.",
+      "If it drops, you lifted the arms."
+    ],
+    "summary": "Keep a headcover pinned under your lead arm while you chip.",
+    "tips": [
+      "Also works for short pitches.",
+      "Feel the club and chest finish together."
+    ],
+    "why": "When the arms disconnect, the stroke gets flippy and inconsistent. Staying connected keeps body and arms together."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.3
+        },
+        {
+          "t": "ball",
+          "x": 0.12,
+          "y": 0.75
+        },
+        {
+          "t": "ball",
+          "x": 0.3,
+          "y": 0.88
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.9
+        },
+        {
+          "t": "ball",
+          "x": 0.72,
+          "y": 0.86
+        },
+        {
+          "t": "ball",
+          "x": 0.88,
+          "y": 0.72
+        },
+        {
+          "t": "ball",
+          "x": 0.08,
+          "y": 0.45
+        },
+        {
+          "t": "ball",
+          "x": 0.92,
+          "y": 0.4
+        },
+        {
+          "t": "ball",
+          "x": 0.2,
+          "y": 0.12
+        },
+        {
+          "t": "ball",
+          "x": 0.8,
+          "y": 0.1
+        },
+        {
+          "t": "label",
+          "text": "9 spots",
+          "x": 0.5,
+          "y": 0.65
+        }
+      ],
+      "surface": "fringeToGreen"
+    },
+    "equipment": [
+      "1 ball",
+      "Wedge + putter"
+    ],
+    "faults": [],
+    "feel": "Real pressure: one ball, one chance, every putt counts.",
+    "focus": [
+      "Pressure game"
+    ],
+    "goal": "Beat your best score. Under 18 is excellent.",
+    "group": "Chipping",
+    "id": "par-18",
+    "level": 3,
+    "minutes": 25,
+    "mistakes": [
+      {
+        "fix": "Include the lies you hate; that's where the strokes are.",
+        "mistake": "Picking only easy spots."
+      },
+      {
+        "fix": "Read every putt properly. It's a scoring game, not a chipping drill.",
+        "mistake": "Rushing the putts."
+      }
+    ],
+    "moveOnWhen": "You shoot under 18 on the standard course twice.",
+    "name": "Par 18 Up & Down",
+    "place": "Short-game area",
+    "progressions": [
+      {
+        "change": "Nine spots with good lies close to the green.",
+        "goal": "Shoot 20 or better.",
+        "level": "easier",
+        "name": "Easy lies"
+      },
+      {
+        "change": "Nine spots with at least two tough lies.",
+        "goal": "Shoot under 18.",
+        "level": "standard",
+        "name": "Mixed lies"
+      },
+      {
+        "change": "Rough, downhill and short-sided spots only.",
+        "goal": "Shoot 18 or better.",
+        "level": "harder",
+        "name": "Tough course"
+      }
+    ],
+    "scoring": {
+      "higherIsBetter": false,
+      "type": "score",
+      "unit": "strokes"
+    },
+    "steps": [
+      "Choose 9 spots around the green: different lies, lengths and slopes.",
+      "From each, chip and then putt out with one ball.",
+      "Par is 2 for each hole.",
+      "Add up your score for the 9."
+    ],
+    "summary": "Nine chip-and-putt holes, par 2 each. Shoot under 18.",
+    "tips": [
+      "Include at least two tough lies.",
+      "Track scores to see your short-game trend."
+    ],
+    "why": "It links chipping and putting under real pressure: one ball, one chance."
+  },
+  {
+    "camera": {
+      "mode": "review",
+      "note": "Pause at impact: the club should enter the sand about 2 inches behind the ball.",
+      "view": "faceOn"
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.82
+        },
+        {
+          "t": "line",
+          "x1": 0.38,
+          "x2": 0.58,
+          "y1": 0.84,
+          "y2": 0.84
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.79
+        },
+        {
+          "t": "flag",
+          "x": 0.5,
+          "y": 0.18
+        },
+        {
+          "t": "label",
+          "text": "enter here",
+          "x": 0.68,
+          "y": 0.86
+        },
+        {
+          "pts": [
+            0.47,
+            0.77,
+            0.5,
+            0.22
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "bunkerToGreen"
+    },
+    "equipment": [
+      "Sand wedge"
+    ],
+    "faults": [
+      "bunker-left-in",
+      "bunker-skull"
+    ],
+    "feel": "The club thumps the sand at the line and the ball floats out on a cushion of sand.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "8 of 10 swings entering on the line.",
+    "group": "Bunker",
+    "id": "sand-line",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Swing through to a full finish every time.",
+        "mistake": "Decelerating into the sand."
+      },
+      {
+        "fix": "Look at the line, not the ball.",
+        "mistake": "Hitting the ball first."
+      }
+    ],
+    "moveOnWhen": "8 of 10 enter on the line with a ball.",
+    "name": "Line in the Sand",
+    "place": "Bunker",
+    "progressions": [
+      {
+        "change": "Practice swings entering on the line, no ball.",
+        "goal": "8 of 10 entering on the line.",
+        "level": "easier",
+        "name": "Line only"
+      },
+      {
+        "change": "Ball just ahead of the line.",
+        "goal": "8 of 10 entering on the line and out.",
+        "level": "standard",
+        "name": "Ball 2 inches ahead"
+      },
+      {
+        "change": "Same drill from sloping lies.",
+        "goal": "7 of 10 out from slopes.",
+        "level": "harder",
+        "name": "Uphill and downhill"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Draw a line in the sand perpendicular to your target.",
+      "Without a ball, make swings that enter the sand right on the line.",
+      "Then place a ball 2 inches in front of the line.",
+      "Splash the sand from the line forward, throwing the ball out."
+    ],
+    "summary": "Draw a line and make every splash start on it.",
+    "tips": [
+      "Open the face before you take your grip.",
+      "Keep swinging through to a full finish."
+    ],
+    "why": "Bunker shots need the club to enter the sand at a consistent spot behind the ball. The line shows where you're entering."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.82
+        },
+        {
+          "t": "line",
+          "x1": 0.43,
+          "x2": 0.43,
+          "y1": 0.75,
+          "y2": 0.9
+        },
+        {
+          "t": "line",
+          "x1": 0.52,
+          "x2": 0.52,
+          "y1": 0.75,
+          "y2": 0.9
+        },
+        {
+          "t": "line",
+          "x1": 0.43,
+          "x2": 0.52,
+          "y1": 0.75,
+          "y2": 0.75
+        },
+        {
+          "t": "line",
+          "x1": 0.43,
+          "x2": 0.52,
+          "y1": 0.9,
+          "y2": 0.9
+        },
+        {
+          "t": "ball",
+          "x": 0.475,
+          "y": 0.8
+        },
+        {
+          "t": "flag",
+          "x": 0.5,
+          "y": 0.18
+        },
+        {
+          "pts": [
+            0.475,
+            0.78,
+            0.5,
+            0.22
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "bunkerToGreen"
+    },
+    "equipment": [
+      "Sand wedge"
+    ],
+    "faults": [
+      "bunker-left-in",
+      "bunker-skull"
+    ],
+    "feel": "A shallow, even scoop of sand that throws the ball out softly.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "Ball out on the green and the whole rectangle gone, 7 of 10 times.",
+    "group": "Bunker",
+    "id": "dollar-bill",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Open the face and use the bounce; think 'skim', not 'dig'.",
+        "mistake": "Digging too deep."
+      },
+      {
+        "fix": "Enter at the back of the rectangle.",
+        "mistake": "Taking too little sand."
+      }
+    ],
+    "moveOnWhen": "7 of 10 with the whole rectangle removed.",
+    "name": "Dollar Bill Splash",
+    "place": "Bunker",
+    "progressions": [
+      {
+        "change": "8 inches long.",
+        "goal": "Ball out on 7 of 10.",
+        "level": "easier",
+        "name": "Bigger rectangle"
+      },
+      {
+        "change": "6 by 2 inches.",
+        "goal": "Ball out and rectangle gone on 7 of 10.",
+        "level": "standard",
+        "name": "Dollar-bill rectangle"
+      },
+      {
+        "change": "Make the rectangle shallow: take less sand.",
+        "goal": "6 of 10 with a shallow divot.",
+        "level": "harder",
+        "name": "Shallower rectangle"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Draw a rectangle about 6 inches long and 2 inches wide around the ball.",
+      "The ball sits slightly forward of centre in the rectangle.",
+      "Swing so the club removes the whole rectangle of sand.",
+      "Repeat with fresh rectangles."
+    ],
+    "summary": "Remove a dollar-bill-sized patch of sand with the ball on top.",
+    "tips": [
+      "Commit through the sand; deceleration is the main fault.",
+      "Check your divot shape after each swing."
+    ],
+    "why": "It teaches how much sand to take: not too deep, not too thin."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.8
+        },
+        {
+          "t": "tee",
+          "x": 0.47,
+          "y": 0.8
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.8
+        },
+        {
+          "t": "flag",
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "t": "label",
+          "text": "tee under ball",
+          "x": 0.68,
+          "y": 0.82
+        },
+        {
+          "pts": [
+            0.47,
+            0.78,
+            0.5,
+            0.2
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "bunkerToGreen"
+    },
+    "equipment": [
+      "Tees",
+      "Sand wedge"
+    ],
+    "faults": [
+      "bunker-left-in"
+    ],
+    "feel": "The club slides under the ball and the tee pops out of the sand.",
+    "focus": [
+      "Strike"
+    ],
+    "goal": "Tee knocked out with the ball onto the green, 8 of 10.",
+    "group": "Bunker",
+    "id": "tee-in-sand",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Open it before you take your grip.",
+        "mistake": "Closing the face."
+      },
+      {
+        "fix": "Bunker shots need a longer swing than you think.",
+        "mistake": "Short backswing."
+      }
+    ],
+    "moveOnWhen": "8 of 10 tees out with the ball on the green.",
+    "name": "Tee in the Sand",
+    "place": "Bunker",
+    "progressions": [
+      {
+        "change": "No ball: knock the tee out.",
+        "goal": "8 of 10 tees out.",
+        "level": "easier",
+        "name": "Tee only"
+      },
+      {
+        "change": "Ball on top of the buried tee.",
+        "goal": "8 of 10 tees out with the ball on the green.",
+        "level": "standard",
+        "name": "Ball on the tee"
+      },
+      {
+        "change": "Push the tee deeper for a softer shot.",
+        "goal": "7 of 10 with a soft landing.",
+        "level": "harder",
+        "name": "Deeper tee"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Push a tee into the sand until just its top is level with the surface.",
+      "Set a ball on top.",
+      "Swing to knock the tee out of the sand.",
+      "The ball comes out with it on a cushion of sand."
+    ],
+    "summary": "Bury a tee under the ball and splash it out.",
+    "tips": [
+      "Start without a ball.",
+      "Keep the face open and the swing long."
+    ],
+    "why": "It gives a clear target under the ball so you hit the sand at the right depth."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "golfer",
+          "x": 0.3,
+          "y": 0.85
+        },
+        {
+          "t": "ball",
+          "x": 0.47,
+          "y": 0.85
+        },
+        {
+          "r": 0.04,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.48
+        },
+        {
+          "r": 0.04,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.33
+        },
+        {
+          "r": 0.04,
+          "t": "zone",
+          "x": 0.47,
+          "y": 0.16
+        },
+        {
+          "t": "label",
+          "text": "10 ft",
+          "x": 0.58,
+          "y": 0.48
+        },
+        {
+          "t": "label",
+          "text": "20 ft",
+          "x": 0.58,
+          "y": 0.33
+        },
+        {
+          "t": "label",
+          "text": "30 ft",
+          "x": 0.58,
+          "y": 0.16
+        }
+      ],
+      "surface": "bunkerToGreen"
+    },
+    "equipment": [
+      "Sand wedge",
+      "Tees or towels"
+    ],
+    "faults": [
+      "bunker-skull"
+    ],
+    "feel": "Three bunker 'gears' you can pick on the course.",
+    "focus": [
+      "Distance control"
+    ],
+    "goal": "Finish within 6 feet of each target with most balls.",
+    "group": "Bunker",
+    "id": "bunker-ladder",
+    "level": 3,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Same sand, different swing length.",
+        "mistake": "Changing how hard you hit."
+      },
+      {
+        "fix": "Square the face a little for the long ones.",
+        "mistake": "Same face angle for every shot."
+      }
+    ],
+    "moveOnWhen": "Most balls within 6 feet of all three targets.",
+    "name": "Bunker Ladder",
+    "place": "Bunker",
+    "progressions": [
+      {
+        "change": "10 and 20 feet only.",
+        "goal": "Within 8 feet of each target.",
+        "level": "easier",
+        "name": "Two targets"
+      },
+      {
+        "change": "10, 20 and 30 feet.",
+        "goal": "Within 6 feet of each target.",
+        "level": "standard",
+        "name": "Three targets"
+      },
+      {
+        "change": "Call the target at random.",
+        "goal": "7 of 10 within 6 feet.",
+        "level": "harder",
+        "name": "Random targets"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Mark targets on the green at 10, 20 and 30 feet.",
+      "Use the same amount of sand; change only the swing length.",
+      "Hit 3 balls to each target.",
+      "Then alternate targets randomly."
+    ],
+    "summary": "Hit splash shots to three distances by changing swing length.",
+    "tips": [
+      "Longer swing = longer shot; don't change how hard you hit.",
+      "Square the face a little for the long ones."
+    ],
+    "why": "Most golfers have one bunker shot. Real greenside bunkers need short, medium and long versions."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "r": 0.18,
+          "t": "ring",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.1
+        },
+        {
+          "t": "label",
+          "text": "12",
+          "x": 0.5,
+          "y": 0.03
+        },
+        {
+          "t": "label",
+          "text": "3",
+          "x": 0.72,
+          "y": 0.5
+        },
+        {
+          "t": "label",
+          "text": "6",
+          "x": 0.5,
+          "y": 0.97
+        },
+        {
+          "t": "label",
+          "text": "9",
+          "x": 0.28,
+          "y": 0.5
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Tees",
+      "Balls"
+    ],
+    "faults": [
+      "short-putts"
+    ],
+    "feel": "Calm and repeatable, like every putt is the first one.",
+    "focus": [
+      "Pressure game",
+      "Start line"
+    ],
+    "goal": "Make all 12 in a row.",
+    "group": "Putting",
+    "id": "clock-drill",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Full routine on every putt, especially the last three.",
+        "mistake": "Rushing once you get close to finishing."
+      },
+      {
+        "fix": "Pick a speed that would finish 12–18 inches past.",
+        "mistake": "Too soft on downhill putts."
+      }
+    ],
+    "moveOnWhen": "12 in a row at 4 feet twice.",
+    "name": "Clock Drill",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "attempts": 12,
+        "change": "Tees 3 feet from the hole.",
+        "goal": "Make all 12 in a row.",
+        "level": "easier",
+        "name": "3 feet"
+      },
+      {
+        "attempts": 12,
+        "change": "Tees 4 feet from the hole on a slope.",
+        "goal": "Make all 12 in a row.",
+        "level": "standard",
+        "name": "4 feet"
+      },
+      {
+        "attempts": 12,
+        "change": "Tees 5–6 feet away.",
+        "goal": "Make 10 of 12.",
+        "level": "harder",
+        "name": "5–6 feet"
+      }
+    ],
+    "scoring": {
+      "attempts": 12,
+      "type": "rate"
+    },
+    "steps": [
+      "Put 12 tees in a circle 3–4 feet from a hole.",
+      "Putt from each tee, going around the clock.",
+      "If you miss, start again from 12 o'clock.",
+      "Move to 5 feet once you can do a full circle."
+    ],
+    "summary": "Putts from 12 spots around the hole like numbers on a clock.",
+    "tips": [
+      "Choose a hole on a slope so the break changes.",
+      "Full routine on every putt."
+    ],
+    "why": "One of the most common drills on tour. It covers every break from short range under pressure."
+  },
+  {
+    "camera": {
+      "mode": "putting",
+      "note": "Each putt passes if the face is within 1° and the ball starts on line.",
+      "putting": [
+        {
+          "metric": "face",
+          "within": 1.0
+        },
+        {
+          "metric": "startLine",
+          "requiresBall": true,
+          "within": 1.5
+        }
+      ]
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.82
+        },
+        {
+          "t": "tee",
+          "x": 0.45,
+          "y": 0.82
+        },
+        {
+          "t": "tee",
+          "x": 0.55,
+          "y": 0.82
+        },
+        {
+          "t": "tee",
+          "x": 0.47,
+          "y": 0.62
+        },
+        {
+          "t": "tee",
+          "x": 0.53,
+          "y": 0.62
+        },
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.12
+        },
+        {
+          "pts": [
+            0.5,
+            0.8,
+            0.5,
+            0.16
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "gate",
+          "x": 0.62,
+          "y": 0.62
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "4 tees"
+    ],
+    "faults": [
+      "short-putts",
+      "start-line"
+    ],
+    "feel": "The ball rolls out through the middle of the gate without you trying to steer it.",
+    "focus": [
+      "Start line",
+      "Face"
+    ],
+    "goal": "20 putts through the gate in a row.",
+    "group": "Putting",
+    "id": "putting-gate",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Look at the back of the ball until it's gone.",
+        "mistake": "Watching the gate, not the ball."
+      },
+      {
+        "fix": "Rock the shoulders; keep the wrists quiet.",
+        "mistake": "Manipulating the face with the hands."
+      }
+    ],
+    "moveOnWhen": "20 in a row through the standard gate.",
+    "name": "Putting Gate",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "Gate 1 inch wider than the ball.",
+        "goal": "20 through in a row.",
+        "level": "easier",
+        "name": "Wide gate"
+      },
+      {
+        "change": "Gate just wider than the ball, 12 inches ahead.",
+        "goal": "20 through in a row.",
+        "level": "standard",
+        "name": "Ball-width gate"
+      },
+      {
+        "change": "Tighter gate 24 inches ahead.",
+        "goal": "15 through in a row.",
+        "level": "harder",
+        "name": "Tight gate, far away"
+      }
+    ],
+    "scoring": {
+      "higherIsBetter": true,
+      "type": "score",
+      "unit": "in a row"
+    },
+    "steps": [
+      "Find a straight 6-foot putt.",
+      "Put two tees just wider than the ball, 12 inches in front of it.",
+      "Add two tees either side of your putter head to keep the stroke centred.",
+      "Roll putts through the gate without touching the tees."
+    ],
+    "summary": "Roll the ball through a gate just in front of it.",
+    "tips": [
+      "Narrow the gate as you improve.",
+      "Tour players use this daily."
+    ],
+    "why": "Start line comes mainly from face angle. A narrow gate shows if the face is square at impact."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.92
+        },
+        {
+          "t": "tee",
+          "x": 0.45,
+          "y": 0.7
+        },
+        {
+          "t": "tee",
+          "x": 0.45,
+          "y": 0.1
+        },
+        {
+          "t": "ball",
+          "x": 0.53,
+          "y": 0.64
+        },
+        {
+          "t": "ball",
+          "x": 0.53,
+          "y": 0.54
+        },
+        {
+          "t": "ball",
+          "x": 0.53,
+          "y": 0.44
+        },
+        {
+          "t": "ball",
+          "x": 0.53,
+          "y": 0.34
+        },
+        {
+          "t": "label",
+          "text": "10 ft",
+          "x": 0.36,
+          "y": 0.7
+        },
+        {
+          "t": "label",
+          "text": "back wall",
+          "x": 0.33,
+          "y": 0.1
+        },
+        {
+          "pts": [
+            0.5,
+            0.9,
+            0.53,
+            0.68
+          ],
+          "t": "path"
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Tees",
+      "Balls"
+    ],
+    "faults": [
+      "three-putts"
+    ],
+    "feel": "Small, controlled increases in pace, from a stroke that stays rhythmic.",
+    "focus": [
+      "Distance control"
+    ],
+    "goal": "Fit 6 or more balls between the tees.",
+    "group": "Putting",
+    "id": "lag-ladder",
+    "level": 2,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Make each putt only a little longer than the last.",
+        "mistake": "Big gaps between balls."
+      },
+      {
+        "fix": "Lengthen the stroke and keep the tempo.",
+        "mistake": "Hitting harder instead of a longer stroke."
+      }
+    ],
+    "moveOnWhen": "You fit 6 balls twice.",
+    "name": "Lag Ladder",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "10 to 20 feet.",
+        "goal": "Fit 5 balls.",
+        "level": "easier",
+        "name": "Short ladder"
+      },
+      {
+        "change": "Back wall at 30 feet.",
+        "goal": "Fit 6 or more balls.",
+        "level": "standard",
+        "name": "10 to 30 feet"
+      },
+      {
+        "change": "Same ladder on a slope.",
+        "goal": "Fit 5 or more balls.",
+        "level": "harder",
+        "name": "Uphill/downhill"
+      }
+    ],
+    "scoring": {
+      "higherIsBetter": true,
+      "type": "score",
+      "unit": "balls fitted"
+    },
+    "steps": [
+      "Put a tee 10 feet away and another at 30 feet as the 'back wall'.",
+      "Putt the first ball just past the 10-foot tee.",
+      "Each next ball must finish past the previous ball but short of the back wall.",
+      "Count how many balls you fit in."
+    ],
+    "summary": "Each putt must finish past the last but before the end tee.",
+    "tips": [
+      "Smaller gaps between balls = better speed control.",
+      "Look at the target, not the ball, on practice strokes."
+    ],
+    "why": "Three-putts come from poor speed. This builds feel for small distance changes."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "r": 0.13,
+          "t": "ring",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "t": "ball",
+          "x": 0.63,
+          "y": 0.5
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.29
+        },
+        {
+          "t": "ball",
+          "x": 0.37,
+          "y": 0.5
+        },
+        {
+          "t": "label",
+          "text": "3 ft",
+          "x": 0.68,
+          "y": 0.38
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Tees",
+      "Balls"
+    ],
+    "faults": [
+      "short-putts"
+    ],
+    "feel": "Automatic: you expect every putt to go in.",
+    "focus": [
+      "Pressure game"
+    ],
+    "goal": "Beat your record streak. Phil Mickelson famously aims for 100 in a row.",
+    "group": "Putting",
+    "id": "circle-drill",
+    "level": 3,
+    "minutes": 15,
+    "mistakes": [
+      {
+        "fix": "Reset your routine every 10 putts.",
+        "mistake": "Getting careless during a long streak."
+      },
+      {
+        "fix": "Firm pace that takes out most of the break.",
+        "mistake": "Babying them in."
+      }
+    ],
+    "moveOnWhen": "50 in a row at 3 feet.",
+    "name": "3-Foot Circle",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "Tees 2 feet from the hole.",
+        "goal": "25 in a row.",
+        "level": "easier",
+        "name": "2 feet"
+      },
+      {
+        "change": "Tees 3 feet away.",
+        "goal": "Beat your record streak.",
+        "level": "standard",
+        "name": "3 feet"
+      },
+      {
+        "change": "3 feet, aim for 100 in a row.",
+        "goal": "100 in a row.",
+        "level": "harder",
+        "name": "100 in a row"
+      }
+    ],
+    "scoring": {
+      "higherIsBetter": true,
+      "type": "score",
+      "unit": "in a row"
+    },
+    "steps": [
+      "Put tees in a 3-foot circle around a hole.",
+      "Putt from each tee in turn.",
+      "Count consecutive makes.",
+      "A miss resets the count to zero."
+    ],
+    "summary": "Make a long streak of 3-footers from a circle around the hole.",
+    "tips": [
+      "Pick a firm speed that takes out most of the break.",
+      "Same routine every putt."
+    ],
+    "why": "Short putts decide scores. Building a streak puts you under real pressure."
+  },
+  {
+    "camera": {
+      "mode": "putting",
+      "note": "Each putt passes if the ball starts within 1° of your line.",
+      "putting": [
+        {
+          "metric": "startLine",
+          "requiresBall": true,
+          "within": 1.0
+        }
+      ]
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "ball",
+          "x": 0.45,
+          "y": 0.85
+        },
+        {
+          "t": "coin",
+          "x": 0.47,
+          "y": 0.68
+        },
+        {
+          "t": "hole",
+          "x": 0.65,
+          "y": 0.12
+        },
+        {
+          "pts": [
+            0.45,
+            0.83,
+            0.47,
+            0.68,
+            0.55,
+            0.35,
+            0.64,
+            0.15
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "coin",
+          "x": 0.38,
+          "y": 0.68
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Coin or ball marker"
+    ],
+    "faults": [
+      "start-line"
+    ],
+    "feel": "Your whole job is to roll the ball over the spot; the read and speed do the rest.",
+    "focus": [
+      "Start line",
+      "Alignment"
+    ],
+    "goal": "Roll over the coin on 9 of 10 putts.",
+    "group": "Putting",
+    "id": "spot-putt",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Set the face to the coin first, then your feet.",
+        "mistake": "Aiming the body, not the face."
+      },
+      {
+        "fix": "Keep your eyes down until the ball passes the coin.",
+        "mistake": "Peeking at the hole early."
+      }
+    ],
+    "moveOnWhen": "9 of 10 over the coin on breaking putts.",
+    "name": "Spot Putting",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "Coin 12 inches ahead on a straight putt.",
+        "goal": "Roll over it 9 of 10.",
+        "level": "easier",
+        "name": "Straight putts"
+      },
+      {
+        "change": "Coin on your start line on a breaking putt.",
+        "goal": "Roll over it 9 of 10.",
+        "level": "standard",
+        "name": "Breaking putts"
+      },
+      {
+        "change": "Coin further away.",
+        "goal": "Roll over it 8 of 10.",
+        "level": "harder",
+        "name": "Spot 18 inches"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Read the putt and pick your start line.",
+      "Place a coin on that line 12 inches ahead of the ball.",
+      "Aim the putter face at the coin.",
+      "Roll the ball over the coin; the speed and break do the rest."
+    ],
+    "summary": "Roll the ball over a coin a foot in front of you.",
+    "tips": [
+      "On course, pick a discoloured blade of grass instead.",
+      "Combine with the gate drill."
+    ],
+    "why": "Aiming at a close spot is easier than a hole 20 feet away. It's how many tour players aim."
+  },
+  {
+    "diagram": {
+      "elements": [
+        {
+          "t": "line",
+          "x1": 0.03,
+          "x2": 0.97,
+          "y1": 0.1,
+          "y2": 0.1
+        },
+        {
+          "t": "label",
+          "text": "fringe",
+          "x": 0.5,
+          "y": 0.04
+        },
+        {
+          "t": "ball",
+          "x": 0.45,
+          "y": 0.88
+        },
+        {
+          "t": "ball",
+          "x": 0.55,
+          "y": 0.88
+        },
+        {
+          "pts": [
+            0.5,
+            0.85,
+            0.5,
+            0.18
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "stop just short",
+          "x": 0.68,
+          "y": 0.22
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Balls"
+    ],
+    "faults": [
+      "three-putts"
+    ],
+    "feel": "Pure speed control, with no hole to worry about.",
+    "focus": [
+      "Distance control"
+    ],
+    "goal": "5 of 10 finishing within a putter length of the fringe without touching it.",
+    "group": "Putting",
+    "id": "fringe-drill",
+    "level": 1,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Look at the fringe while you make practice strokes.",
+        "mistake": "Looking at the ball on practice strokes."
+      },
+      {
+        "fix": "Pick a stroke length and swing it smoothly.",
+        "mistake": "Decelerating to stop it short."
+      }
+    ],
+    "moveOnWhen": "5 of 10 at 30–40 feet twice.",
+    "name": "Fringe Drill",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "Shorter putts to the fringe.",
+        "goal": "6 of 10 within a putter length.",
+        "level": "easier",
+        "name": "20–30 feet"
+      },
+      {
+        "change": "Standard distance.",
+        "goal": "5 of 10 within a putter length without touching the fringe.",
+        "level": "standard",
+        "name": "30–40 feet"
+      },
+      {
+        "change": "Very long putts.",
+        "goal": "4 of 10 within a putter length.",
+        "level": "harder",
+        "name": "50+ feet"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Stand 30–40 feet from the edge of the green.",
+      "Putt balls trying to stop just short of the fringe.",
+      "Anything onto the fringe counts as a miss.",
+      "Change your distance every 3 balls."
+    ],
+    "summary": "Putt long distances to stop as close to the fringe as possible.",
+    "tips": [
+      "Great pre-round speed calibration.",
+      "Make practice strokes looking at the fringe."
+    ],
+    "why": "Taking the hole away removes the pressure to make it and focuses you only on pace."
+  },
+  {
+    "camera": {
+      "mode": "putting",
+      "note": "Each putt passes if your tempo (back : through) stays between 1.7 and 2.5.",
+      "putting": [
+        {
+          "max": 2.5,
+          "metric": "tempo",
+          "min": 1.7
+        }
+      ]
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "pts": [
+            0.5,
+            0.83,
+            0.5,
+            0.18
+          ],
+          "t": "path"
+        },
+        {
+          "t": "label",
+          "text": "eyes here",
+          "x": 0.62,
+          "y": 0.12
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Balls"
+    ],
+    "faults": [
+      "three-putts",
+      "short-putts"
+    ],
+    "feel": "A free-flowing stroke with no thoughts about mechanics.",
+    "focus": [
+      "Distance control",
+      "Tempo"
+    ],
+    "goal": "Distance control on long putts as good as, or better than, your normal stroke.",
+    "group": "Putting",
+    "id": "eyes-on-hole",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Lock your eyes on the hole until the ball arrives.",
+        "mistake": "Moving the head to look back at the ball."
+      },
+      {
+        "fix": "Relax your grip; your eyes give your hands the distance.",
+        "mistake": "Tensing the hands."
+      }
+    ],
+    "moveOnWhen": "Your long-putt speed matches or beats your normal stroke.",
+    "name": "Look at the Hole",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "Look at the hole from 6 feet.",
+        "goal": "8 of 10 finishing within 1 foot.",
+        "level": "easier",
+        "name": "6 feet"
+      },
+      {
+        "change": "Look at the hole from 20 feet.",
+        "goal": "8 of 10 inside 3 feet.",
+        "level": "standard",
+        "name": "20 feet"
+      },
+      {
+        "change": "Long putts looking at the hole.",
+        "goal": "7 of 10 inside 3 feet.",
+        "level": "harder",
+        "name": "30+ feet"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Set up normally, then turn your eyes to the hole.",
+      "Keep looking at it while you make the stroke.",
+      "Start at 6 feet, then try 20 and 30 feet.",
+      "Compare your speed with normal putts."
+    ],
+    "summary": "Putt while looking at the hole instead of the ball.",
+    "tips": [
+      "Trust it: your eyes give your hands the distance.",
+      "Good cure for nerves on short putts."
+    ],
+    "why": "It switches your brain to the target and smooths out a jabby or tense stroke. Jordan Spieth uses it on short putts."
+  },
+  {
+    "camera": {
+      "mode": "putting",
+      "note": "Each putt passes if your path and face are both close to square.",
+      "putting": [
+        {
+          "metric": "path",
+          "within": 1.5
+        },
+        {
+          "metric": "face",
+          "within": 1.0
+        }
+      ]
+    },
+    "diagram": {
+      "elements": [
+        {
+          "t": "line",
+          "x1": 0.5,
+          "x2": 0.5,
+          "y1": 0.88,
+          "y2": 0.15
+        },
+        {
+          "t": "tee",
+          "x": 0.5,
+          "y": 0.9
+        },
+        {
+          "t": "ball",
+          "x": 0.5,
+          "y": 0.82
+        },
+        {
+          "t": "hole",
+          "x": 0.5,
+          "y": 0.12
+        },
+        {
+          "t": "label",
+          "text": "chalk line",
+          "x": 0.62,
+          "y": 0.5
+        }
+      ],
+      "surface": "green"
+    },
+    "equipment": [
+      "Chalk line or string",
+      "Tees"
+    ],
+    "faults": [
+      "start-line"
+    ],
+    "feel": "The ball rolls straight down the line with no wobble.",
+    "focus": [
+      "Start line",
+      "Alignment"
+    ],
+    "goal": "Ball tracking on the line for its whole roll, 8 of 10 from 8 feet.",
+    "group": "Putting",
+    "id": "chalk-line",
+    "level": 2,
+    "minutes": 10,
+    "mistakes": [
+      {
+        "fix": "Check that your eyes are directly over the line at address.",
+        "mistake": "Eyes inside the line."
+      },
+      {
+        "fix": "Hold the face square to the line slightly longer after impact.",
+        "mistake": "Face closing through impact."
+      }
+    ],
+    "moveOnWhen": "8 of 10 tracking at 8 feet.",
+    "name": "Chalk Line",
+    "place": "Practice green",
+    "progressions": [
+      {
+        "change": "4-foot straight putt on the line.",
+        "goal": "Ball tracks on the line 9 of 10.",
+        "level": "easier",
+        "name": "4 feet"
+      },
+      {
+        "change": "8-foot straight putt.",
+        "goal": "Ball tracks on the line 8 of 10.",
+        "level": "standard",
+        "name": "8 feet"
+      },
+      {
+        "change": "12-foot straight putt.",
+        "goal": "Ball tracks on the line 7 of 10.",
+        "level": "harder",
+        "name": "12 feet"
+      }
+    ],
+    "scoring": {
+      "attempts": 10,
+      "type": "rate"
+    },
+    "steps": [
+      "Snap a chalk line (or stretch a string between two tees) from the ball to the hole on a straight putt.",
+      "Set the ball on the line with the logo pointing down it.",
+      "Stroke the ball so it rolls on the line the whole way.",
+      "Start at 4 feet and move back."
+    ],
+    "summary": "Putt along a straight chalk line to see your true aim and stroke.",
+    "tips": [
+      "Check your eyes are over the line.",
+      "If it leaves left early, the face is closing."
+    ],
+    "why": "It shows instantly if you're aimed off or pushing and pulling the stroke."
+  }
+]

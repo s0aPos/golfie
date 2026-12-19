@@ -109,6 +109,8 @@ struct DrillsView: View {
 
 struct DrillSessionView: View {
     let drill: Drill
+    /// When set (a Golfie library drill), leaving hands back the result instead of just closing.
+    var onExit: ((_ passes: Int, _ attempts: Int, _ bestStreak: Int) -> Void)? = nil
 
     @Environment(SettingsStore.self) private var store
     @Environment(CameraRecorder.self) private var recorder
@@ -150,8 +152,8 @@ struct DrillSessionView: View {
                 }
                 VStack {
                     HStack {
-                        Button { dismiss() } label: {
-                            Label("Drills", systemImage: "chevron.left").font(.rounded(13, .bold))
+                        Button { if let onExit { onExit(passes, attempt, bestStreak) } else { dismiss() } } label: {
+                            Label(onExit == nil ? "Drills" : "Done", systemImage: "chevron.left").font(.rounded(13, .bold))
                                 .padding(.horizontal, 12).padding(.vertical, 8).neuGlass()
                         }
                         .buttonStyle(PressButtonStyle())
@@ -247,6 +249,13 @@ struct DrillSessionView: View {
 
                 if !last.isEmpty { lastResultCard }
 
+                if let onExit, attempt > 0 {
+                    Button { onExit(passes, attempt, bestStreak) } label: {
+                        Text("Finish and log").font(.rounded(15, .bold)).frame(maxWidth: .infinity).padding(.vertical, 12)
+                    }
+                    .buttonStyle(NeuButtonStyle(tint: Neu.accent))
+                }
+
                 if finished {
                     banner("Drill complete", color: Neu.positive)
                     Button { reset() } label: { Text("Repeat drill").font(.rounded(15, .bold)).frame(maxWidth: .infinity).padding(.vertical, 12) }
@@ -291,7 +300,11 @@ struct DrillSessionView: View {
                     Spacer()
                     Text("Attempt \(min(attempt, drill.maxAttempts)) / \(drill.maxAttempts)").font(.rounded(12)).foregroundStyle(Neu.textSecondary)
                 }
-                dots((0..<drill.maxAttempts).map { $0 < history.count ? history[$0] : nil })
+                if drill.maxAttempts <= 30 {
+                    dots((0..<drill.maxAttempts).map { $0 < history.count ? history[$0] : nil })
+                } else {
+                    dots(history.suffix(20).map { Optional($0) })   // long sessions: just the latest 20
+                }
             }
         }
         .padding(14).neuInset(radius: 16)
